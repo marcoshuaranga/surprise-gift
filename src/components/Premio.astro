@@ -1,0 +1,29 @@
+---
+import { ganadores } from "../data/productos";
+import Carta from "./Carta.astro";
+---
+<section id="premio" aria-live="assertive" hidden>
+  <div class="rayos"></div>
+  <div class="onda"></div>
+  <p id="premio-num"></p>
+  <div id="premio-cartas">
+    {ganadores.map((g) => <div class="premiada" hidden><Carta indice={g - 1} /></div>)}
+  </div>
+  <button id="seguir" type="button">Siguiente giro</button>
+</section>
+<div id="destello" aria-hidden="true" hidden></div>
+<style>
+  #premio{position:absolute;inset:0;z-index:5;overflow:hidden;background:#17040de6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vh;padding:3vh 3vw;animation:aparecer .25s}
+  #premio>*{position:relative}
+  #premio-num{font:400 min(9vh,9vw)/1.1 var(--titular);color:var(--oro);text-align:center;animation:caer .7s .25s cubic-bezier(.2,1.6,.4,1) both}
+  .premiada{--w:min(44vh,70vw);perspective:200vh}
+  .premiada :global(.carta){animation:estallar 1.1s cubic-bezier(.17,1.35,.35,1) both;box-shadow:0 0 0 1vh var(--oro),0 0 14vh 3vh #ffc23388}
+  #seguir{animation:aparecer .5s 1.8s both}
+  #premio>.rayos{position:absolute;left:50%;top:50%;width:250vmax;height:250vmax;margin:-125vmax;background:repeating-conic-gradient(#ffc2332e 0 9deg,transparent 0 18deg);mask:radial-gradient(circle,#000 8%,transparent 42%);animation:rotar 40s linear infinite}
+  #premio>.onda{position:absolute;left:50%;top:50%;width:40vh;height:40vh;margin:-20vh;border-radius:50%;border:3vh solid var(--oro);animation:onda .9s ease-out both}
+  #destello{position:absolute;inset:0;z-index:6;background:#fff6dc;opacity:0;pointer-events:none;animation:destello .7s ease-out}
+  @keyframes estallar{from{transform:scale(.15) rotateY(-540deg)}}
+  @keyframes onda{from{transform:scale(.3);opacity:1}to{transform:scale(6);opacity:0;border-width:.2vh}}
+  @keyframes destello{from{opacity:.95}}
+  @media(prefers-reduced-motion:reduce){#premio>.rayos{animation:none}#destello{display:none}}
+</style>

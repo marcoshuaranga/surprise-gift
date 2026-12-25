@@ -9,7 +9,12 @@ import { alternarSilencio, fanfarria, iniciarAudio, tic } from "./sonido";
 type Estado = "espera" | "girando" | "revelando" | "premio" | "final";
 let ronda = 0;
 let estado: Estado;
+let pidioPantalla = false;
 const boton = (id: string) => document.getElementById(id) as HTMLButtonElement;
+
+function pantallaCompleta() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.()?.catch(() => {});
+}
 
 function pasarA(nuevo: Estado) {
   estado = document.body.dataset.estado = nuevo;
@@ -20,6 +25,11 @@ async function girar() {
   if (estado !== "espera") return;
   pasarA("girando");
   iniciarAudio();
+  if (!pidioPantalla) {
+    // En TV no hay tecla F: el primer giro intenta pasar a pantalla completa.
+    pidioPantalla = true;
+    pantallaCompleta();
+  }
   const indice = ganadores[ronda]! - 1;
   await girarHasta(indice);
   marcarGanada(indice);
@@ -40,6 +50,8 @@ function seguir() {
   mostrarFinal();
   fanfarria();
   explosion();
+  // Con control remoto, OK reinicia; la espera evita hacerlo sin querer.
+  setTimeout(() => { if (estado === "final") boton("reiniciar").focus(); }, 5000);
 }
 
 function reiniciar() {
@@ -61,15 +73,15 @@ boton("reiniciar").onclick = reiniciar;
 addEventListener("keydown", (e) => {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
   const tecla = e.key.toLowerCase();
-  // Flecha derecha y AvPág: controles remotos de presentación.
-  if ([" ", "enter", "arrowright", "pagedown"].includes(tecla)) {
+  // Enter: botón OK de la TV. AvPág: controles de presentación.
+  if ([" ", "enter", "pagedown"].includes(tecla)) {
     if (estado === "final" && document.activeElement === boton("reiniciar")) return;
     e.preventDefault();
     if (estado === "premio") seguir();
     else girar();
   } else if (tecla === "f") {
     if (document.fullscreenElement) document.exitFullscreen();
-    else document.documentElement.requestFullscreen();
+    else pantallaCompleta();
   } else if (tecla === "m") alternarSilencio();
   else if (tecla === "r") reiniciar();
 });

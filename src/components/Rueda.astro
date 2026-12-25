@@ -1,0 +1,45 @@
+---
+import { productos } from "../data/productos";
+import Carta from "./Carta.astro";
+
+// Con pocos productos se repite la lista para que la rueda se vea llena.
+const total = productos.length * Math.max(1, Math.ceil(12 / productos.length));
+const ranuras = Array.from({ length: total }, (_, r) => r);
+const paso = 360 / total;
+// --k: radio interior, en anchos de carta.
+const k = 1.08 / (2 * Math.tan(Math.PI / total));
+---
+<main id="escena" style={`--k:${k};--paso:${paso}deg`}>
+  <div id="puntero" aria-hidden="true"></div>
+  <div id="rueda" aria-hidden="true">
+    <div id="disco" class:list={{ impar: total % 2 }}></div>
+    {ranuras.map((r) => (
+      <>
+        <div class="ranura" data-indice={r % productos.length} style={`--a:${r * paso}deg`}>
+          <Carta indice={r % productos.length} />
+        </div>
+        <i class="foco" style={`--a:${(r + 0.5) * paso}deg`}></i>
+      </>
+    ))}
+  </div>
+  <button id="girar" type="button" disabled>Girar</button>
+</main>
+<style>
+  #escena{--h:calc(var(--w)*1.32);--r:calc(var(--w)*(var(--k) - .1));position:absolute;inset:0;overflow:hidden}
+  #rueda{position:absolute;left:50%;top:calc(var(--arriba) + var(--h) + var(--w)*var(--k));width:0;height:0;will-change:transform}
+  #disco{--ultimo:transparent;position:absolute;width:calc(var(--r)*2);height:calc(var(--r)*2);left:calc(var(--r)*-1);top:calc(var(--r)*-1);border-radius:50%;border:1.8vh solid var(--oro);
+    background:radial-gradient(circle,transparent 60%,#17040d66 100%),conic-gradient(from calc(var(--paso)*-.5),transparent calc(360deg - var(--paso)),var(--ultimo) 0),repeating-conic-gradient(from calc(var(--paso)*-.5),var(--rojo) 0 var(--paso),#8f1538 0 calc(var(--paso)*2))}
+  /* Con ranuras impares, el primer y el último gajo serían iguales. */
+  #disco.impar{--ultimo:#e07a1f}
+  .foco{position:absolute;width:1.1vh;height:1.1vh;margin:-.55vh;border-radius:50%;background:#fff;box-shadow:0 0 1.4vh .3vh #fff3c0;transform:rotate(var(--a)) translateY(calc(var(--r)*-1 + .9vh))}
+  .ranura{position:absolute;left:calc(var(--w)*-.5);top:calc(var(--w)*var(--k)*-1 - var(--h));transform-origin:50% calc(var(--h) + var(--w)*var(--k));transform:rotate(var(--a));filter:brightness(.62)}
+  .centro{filter:none}
+  .parada :global(.carta){box-shadow:0 0 0 .9vh var(--oro),0 0 8vh 2vh #ffc233aa}
+  .ganada :global(.foto){opacity:.35}
+  #puntero{position:absolute;z-index:2;left:50%;top:calc(var(--arriba) - 4.2vh);width:7vh;height:7.6vh;margin-left:-3.5vh;background:var(--oro);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0}
+  #girar{position:absolute;z-index:2;left:50%;bottom:6vh;transform:translateX(-50%);font:400 6vh var(--titular);padding:1.6vh 7vh 2vh;box-shadow:0 1.1vh 0 #b36b00,0 2vh 5vh #0008;animation:latir 1.6s ease-in-out infinite}
+  #girar:disabled{opacity:0;pointer-events:none}
+  #girar:hover,#girar:active{transform:translateX(-50%)}
+  @keyframes latir{0%,100%{transform:translateX(-50%)}50%{transform:translateX(-50%) scale(1.06)}}
+  @media(prefers-reduced-motion:reduce){#girar{animation:none}}
+</style>

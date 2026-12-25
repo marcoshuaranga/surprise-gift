@@ -1,0 +1,59 @@
+const VOLUMEN = 0.9;
+let audio: AudioContext | undefined;
+let entrada: AudioNode;
+let maestro: GainNode;
+let silencio = false;
+
+/** Llamar desde un clic o una tecla: el navegador no permite sonar antes. */
+export function iniciarAudio() {
+  try {
+    if (!audio) {
+      const nuevo = new AudioContext();
+      const limitador = new DynamicsCompressorNode(nuevo, {
+        threshold: -12, knee: 6, ratio: 20, attack: 0.002, release: 0.15,
+      });
+      // La ganancia va después: el compresor sube el nivel por su cuenta.
+      maestro = new GainNode(nuevo, { gain: silencio ? 0 : VOLUMEN });
+      limitador.connect(maestro).connect(nuevo.destination);
+      entrada = limitador;
+      audio = nuevo;
+    }
+    if (audio.state !== "running") audio.resume().catch(() => {});
+  } catch {
+    // Sin audio disponible, la ruleta sigue en silencio.
+  }
+}
+
+function nota(
+  frecuencia: number, cuando: number, dura: number,
+  tipo: OscillatorType, volumen: number, hasta = frecuencia,
+) {
+  // Con el audio suspendido las notas se acumularían y sonarían de golpe.
+  if (audio?.state !== "running") return;
+  const t = audio.currentTime + cuando;
+  const oscilador = new OscillatorNode(audio, { type: tipo, frequency: frecuencia });
+  const envolvente = new GainNode(audio, { gain: 0 });
+  oscilador.frequency.setValueAtTime(frecuencia, t);
+  oscilador.frequency.exponentialRampToValueAtTime(hasta, t + dura);
+  envolvente.gain.setValueAtTime(0, t);
+  envolvente.gain.linearRampToValueAtTime(volumen, t + 0.003);
+  envolvente.gain.exponentialRampToValueAtTime(0.001, t + dura);
+  oscilador.connect(envolvente).connect(entrada);
+  oscilador.start(t);
+  oscilador.stop(t + dura);
+}
+
+export function tic() {
+  nota(1100, 0, 0.045, "square", 0.12);
+}
+
+export function fanfarria() {
+  nota(160, 0, 0.9, "sine", 0.8, 35); // golpe grave
+  [523, 659, 784].forEach((f, i) => nota(f, 0.1 + i * 0.12, 0.22, "sawtooth", 0.09));
+  [523, 659, 784, 1047].forEach((f) => nota(f, 0.48, 1.4, "sawtooth", 0.06));
+}
+
+export function alternarSilencio() {
+  silencio = !silencio;
+  if (audio) maestro.gain.setTargetAtTime(silencio ? 0 : VOLUMEN, audio.currentTime, 0.01);
+}
