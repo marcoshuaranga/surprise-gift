@@ -29,23 +29,23 @@ export const telonFinal = "Y tu último regalo es…";
 export const titulosVitrina = { primero: "¿Cuáles te tocarán?", intermedio: "¿Cuál será el próximo?", ultimo: "¿Cuál será el último?" };
 
 /** Productos donde se detiene la ruleta, en orden de salida (el 1 es el primero de la lista). */
-export const ganadores: number[] = [16, 1, 8];
+export const ganadores: number[] = [5, 14, 10];
 
 export const productos: Producto[] = [
-  { titulo: "Botella Germ x Coca-Cola", imagen: "botella-germ-coca-cola.jpg" },
-  { titulo: "Labial MAC Lustreglass", imagen: "labial-mac.jpg" },
-  { titulo: "Cartera Aldo City Winta", imagen: "cartera-aldo.jpg" },
-  { titulo: "Tote Leslie Crepier", imagen: "tote-leslie-crepier.jpg" },
-  { titulo: "Crossbody Millie Crepier", imagen: "crossbody-millie-crepier.jpg" },
-  { titulo: "Tote Alma Crepier", imagen: "tote-alma-crepier.jpg" },
-  { titulo: "Aceite capilar Kérastase", imagen: "aceite-kerastase.jpg" },
-  { titulo: "Converse All Star blancas", imagen: "zapatillas-converse.jpg" },
-  { titulo: "Sandalias Viale", imagen: "sandalias-viale.jpg" },
-  { titulo: "Lentes de sol Aldo", imagen: "lentes-aldo.jpg" },
-  { titulo: "Converse Chuck 70 negras", imagen: "converse-chuck-70.jpg" },
   { titulo: "AirPods Pro 3", imagen: "airpods-pro-3.jpg" },
-  { titulo: "Calendario Bioderma", imagen: "calendario-bioderma.jpg" },
-  { titulo: "Portacosmético Andara", imagen: "portacosmetico-andara.jpg" },
-  { titulo: "Tote Cayetana Crepier", imagen: "tote-cayetana-crepier.jpg" },
+  { titulo: "Tote Leslie Crepier", imagen: "tote-leslie-crepier.jpg" },
+  { titulo: "Aceite capilar Kérastase", imagen: "aceite-kerastase.jpg" },
+  { titulo: "Converse Chuck 70 negras", imagen: "converse-chuck-70.jpg" },
   { titulo: "Gift Card Aruma", imagen: "gift-card-aruma.jpg" },
+  { titulo: "Cartera Aldo City Winta", imagen: "cartera-aldo.jpg" },
+  { titulo: "Calendario Bioderma", imagen: "calendario-bioderma.jpg" },
+  { titulo: "Tote Cayetana Crepier", imagen: "tote-cayetana-crepier.jpg" },
+  { titulo: "Lentes de sol Aldo", imagen: "lentes-aldo.jpg" },
+  { titulo: "Converse All Star blancas", imagen: "zapatillas-converse.jpg" },
+  { titulo: "Labial MAC Lustreglass", imagen: "labial-mac.jpg" },
+  { titulo: "Crossbody Millie Crepier", imagen: "crossbody-millie-crepier.jpg" },
+  { titulo: "Portacosmético Andara", imagen: "portacosmetico-andara.jpg" },
+  { titulo: "Botella Germ x Coca-Cola", imagen: "botella-germ-coca-cola.jpg" },
+  { titulo: "Sandalias Viale", imagen: "sandalias-viale.jpg" },
+  { titulo: "Tote Alma Crepier", imagen: "tote-alma-crepier.jpg" },
 ];

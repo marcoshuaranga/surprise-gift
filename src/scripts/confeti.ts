@@ -14,6 +14,7 @@ let finLluvia = 0;
 let canones = 0;
 let cuadro = 0; // 0 = bucle parado
 let antes = 0;
+let densidad = 1;
 
 function medir() {
   // Como mucho 1080 líneas: en una TV 4K dibujar más solo quita fluidez.
@@ -66,7 +67,7 @@ function bucle(ahora: number) {
   const alto = innerHeight;
   const suave = menosMovimiento.matches;
   const llueve = ahora < finLluvia;
-  if (llueve && Math.random() < dt * (suave ? 10 : 70)) {
+  if (llueve && Math.random() < dt * (suave ? 10 : 70 * densidad)) {
     lanzar(1, Math.random() * innerWidth, -20, Math.PI / 2, 1, suave ? 0.1 : 0.3);
   }
 
@@ -93,18 +94,17 @@ function arrancar() {
   cuadro = requestAnimationFrame(bucle);
 }
 
-/** Con ligera, un solo estallido pequeño: deja el protagonismo a los fuegos artificiales. */
+/** Con ligera, cerca de un tercio de los papeles: así convive con los fuegos artificiales. */
 export function explosion(ligera = false) {
   medir();
   clearTimeout(canones);
-  finLluvia = ligera ? 0 : performance.now() + 4500;
-  if (!menosMovimiento.matches && ligera) {
-    lanzar(60, innerWidth / 2, innerHeight / 2, 0, Math.PI * 2, 1.9);
-  } else if (!menosMovimiento.matches) {
-    lanzar(170, innerWidth / 2, innerHeight / 2, 0, Math.PI * 2, 1.9);
+  densidad = ligera ? 0.35 : 1;
+  finLluvia = performance.now() + (ligera ? 3000 : 4500);
+  if (!menosMovimiento.matches) {
+    lanzar(170 * densidad, innerWidth / 2, innerHeight / 2, 0, Math.PI * 2, 1.9);
     canones = window.setTimeout(() => {
-      lanzar(110, 0, innerHeight, -Math.PI / 3, 0.7, 2.6);
-      lanzar(110, innerWidth, innerHeight, (-Math.PI * 2) / 3, 0.7, 2.6);
+      lanzar(110 * densidad, 0, innerHeight, -Math.PI / 3, 0.7, 2.6);
+      lanzar(110 * densidad, innerWidth, innerHeight, (-Math.PI * 2) / 3, 0.7, 2.6);
       arrancar();
     }, 350);
   }
