@@ -48,5 +48,5 @@ export const productos: Producto[] = [
   { titulo: "Calendario Bioderma", imagen: "calendario-bioderma.jpg" },
   { titulo: "Portacosmético Andara", imagen: "portacosmetico-andara.jpg" },
   { titulo: "Tote Cayetana Crepier", imagen: "tote-cayetana-crepier.jpg" },
-  { titulo: "Set x2 Lima Grande", imagen: "set-lima-crepier.jpg" },
+  { titulo: "Gift Card Aruma", imagen: "gift-card-aruma.jpg" },
 ];
