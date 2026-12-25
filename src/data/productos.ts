@@ -9,15 +9,14 @@ export const titulo = "La ruleta de Chiquis";
 export const mensajeFinal = "¡Todo esto es tuyo, Chiquis!";
 
 // TEXTOS: avanzas las frases una por una mientras hablas.
-// {total}, {premios} y {quedan} se completan solos.
+// {total}, {premios} y {quedan} se completan solos. Lo que va entre *asteriscos* sale en amarillo.
 
 /** Antes del primer giro. */
 export const historia = [
   "Feliz Navidad, Chiquis",
   "¿Creíste que venía con las manos vacías?",
   "Pero tu hombre resuelve",
-  "Aquí tienes una sorpresa",
-  "{total} regalos… y solo {premios} serán tuyos",
+  "{total} regalos… *y solo {premios} serán tuyos*",
   "Que la suerte decida",
 ];
 /** Antes de cada giro intermedio: breve, pasa directo a la ruleta sin volver a mostrar los productos. */

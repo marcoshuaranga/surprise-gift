@@ -10,7 +10,7 @@ import { completar, segunRonda } from "../lib/validar";
   <div id="frases" aria-live="polite">
     {ganadores.map((_, r) => (
       <div class="ronda">
-        {segunRonda(r, historia, entrePremios, antesDelUltimo).map((f) => <p class="frase" hidden>{completar(f, r)}</p>)}
+        {segunRonda(r, historia, entrePremios, antesDelUltimo).map((f) => <p class="frase" hidden>{completar(f, r).split("*").map((t, i) => (i % 2 ? <em>{t}</em> : t))}</p>)}
       </div>
     ))}
   </div>
@@ -24,6 +24,7 @@ import { completar, segunRonda } from "../lib/validar";
   h1{font-size:min(9.5vh,11vw);color:var(--oro)}
   #empezar{font-size:2.8vh}
   .frase{font-family:var(--titular);font-size:min(7.4vh,8.5vw);line-height:1.15;text-wrap:balance;max-width:22ch;animation:surgir 1.6s cubic-bezier(.2,.7,.2,1) both}
+  em{font-style:inherit;color:var(--oro)}
   .frase:last-child{color:var(--oro)}
   #pista{position:absolute;left:50%;bottom:7vh;width:3.4vh;height:2vh;margin-left:-1.7vh;background:var(--oro);clip-path:polygon(0 0,100% 0,50% 100%);animation:pista 1.4s 2s ease-in-out infinite both}
   @keyframes surgir{from{opacity:0;transform:scale(.86)}}

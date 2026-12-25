@@ -93,11 +93,14 @@ function arrancar() {
   cuadro = requestAnimationFrame(bucle);
 }
 
-export function explosion() {
+/** Con ligera, un solo estallido pequeño: deja el protagonismo a los fuegos artificiales. */
+export function explosion(ligera = false) {
   medir();
   clearTimeout(canones);
-  finLluvia = performance.now() + 4500;
-  if (!menosMovimiento.matches) {
+  finLluvia = ligera ? 0 : performance.now() + 4500;
+  if (!menosMovimiento.matches && ligera) {
+    lanzar(60, innerWidth / 2, innerHeight / 2, 0, Math.PI * 2, 1.9);
+  } else if (!menosMovimiento.matches) {
     lanzar(170, innerWidth / 2, innerHeight / 2, 0, Math.PI * 2, 1.9);
     canones = window.setTimeout(() => {
       lanzar(110, 0, innerHeight, -Math.PI / 3, 0.7, 2.6);

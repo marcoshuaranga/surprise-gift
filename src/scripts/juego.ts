@@ -98,7 +98,7 @@ async function girar() {
   pasarA("revelando");
   mostrarPremio(ronda);
   fanfarria();
-  explosion();
+  explosion(!ultima);
   fuegos(ultima ? 7000 : 4000);
   if (ultima) setTimeout(explosion, 1000);
   // Evita saltarse el premio con una pulsación de más.
