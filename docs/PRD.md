@@ -22,6 +22,7 @@ Sorprender a una persona proyectando en la pared una ruleta de productos que par
 
 ## Requisitos no funcionales
 - Sitio estático en Astro, público en GitHub Pages; cada push a `main` publica.
+- Se maneja entero con el botón OK del control remoto, y el contenido deja aire alrededor.
 - Legible en proyector 16:9: fondo oscuro, texto grande, alto contraste. Utilizable en móvil.
 - Tras cargar, no depende de servicios externos.
 - Un ganador inválido o una foto inexistente detiene la publicación; la versión anterior sigue en línea.

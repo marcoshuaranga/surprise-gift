@@ -2,7 +2,7 @@
 import { antesDelUltimo, entrePremios, ganadores, historia, titulo } from "../data/productos";
 import { completar, segunRonda } from "../lib/validar";
 ---
-<section id="historia">
+<section id="historia" tabindex="-1">
   <div id="portada">
     <h1>{titulo}</h1>
     <button id="empezar" type="button">Empezar</button>
@@ -19,10 +19,11 @@ import { completar, segunRonda } from "../lib/validar";
 <style>
   #historia{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:5vh 7vw;text-align:center;cursor:pointer;background:radial-gradient(ellipse 60% 70% at 50% 45%,#3d0a1f,#0c0207 80%)}
   #portada,#frases{grid-area:1/1}
-  #portada{display:flex;flex-direction:column;align-items:center;gap:7vh;animation:aparecer 1.2s}
-  h1{font-size:min(15vh,13vw);color:var(--oro)}
-  #empezar{font-size:3.4vh}
-  .frase{font-family:var(--titular);font-size:min(12vh,10.5vw);line-height:1.15;text-wrap:balance;max-width:22ch;animation:surgir 1.6s cubic-bezier(.2,.7,.2,1) both}
+  #historia:focus{outline:none}
+  #portada{display:flex;flex-direction:column;align-items:center;gap:5vh;animation:aparecer 1.2s}
+  h1{font-size:min(9.5vh,11vw);color:var(--oro)}
+  #empezar{font-size:2.8vh}
+  .frase{font-family:var(--titular);font-size:min(7.4vh,8.5vw);line-height:1.15;text-wrap:balance;max-width:22ch;animation:surgir 1.6s cubic-bezier(.2,.7,.2,1) both}
   .frase:last-child{color:var(--oro)}
   #pista{position:absolute;left:50%;bottom:7vh;width:3.4vh;height:2vh;margin-left:-1.7vh;background:var(--oro);clip-path:polygon(0 0,100% 0,50% 100%);animation:pista 1.4s 2s ease-in-out infinite both}
   @keyframes surgir{from{opacity:0;transform:scale(.86)}}

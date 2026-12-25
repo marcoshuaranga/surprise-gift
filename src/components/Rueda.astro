@@ -41,7 +41,7 @@ const k = 1.08 / (2 * Math.tan(Math.PI / total));
   :global(body.ultima) #escena::after{opacity:1}
   #girar{white-space:nowrap}
   #puntero{position:absolute;z-index:2;left:50%;top:calc(var(--arriba) - 4.2vh);width:7vh;height:7.6vh;margin-left:-3.5vh;background:var(--oro);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0}
-  #girar{position:absolute;z-index:2;left:50%;bottom:6vh;transform:translateX(-50%);font:400 6vh var(--titular);padding:1.6vh 7vh 2vh;box-shadow:0 1.1vh 0 #b36b00,0 2vh 5vh #0008;animation:latir 1.6s ease-in-out infinite}
+  #girar{position:absolute;z-index:2;left:50%;bottom:6vh;transform:translateX(-50%);font:400 min(4vh,8vw) var(--titular);padding:1.6vh min(5vh,9vw) 2vh;box-shadow:0 1.1vh 0 #b36b00,0 2vh 5vh #0008;animation:latir 1.6s ease-in-out infinite}
   #girar:disabled{opacity:0;pointer-events:none}
   #girar:hover,#girar:active{transform:translateX(-50%)}
   @keyframes latir{0%,100%{transform:translateX(-50%)}50%{transform:translateX(-50%) scale(1.06)}}

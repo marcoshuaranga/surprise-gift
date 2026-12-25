@@ -6,6 +6,7 @@ import { mostrarFinal, ocultarFinal } from "./final";
 import { explosion, limpiarConfeti } from "./confeti";
 import { mostrarHistoria, ocultarHistoria, siguienteFrase } from "./historia";
 import { destaparTodo, mostrarVitrina, ocultarVitrina, recogerVitrina, vitrinaLista } from "./vitrina";
+import { escucharControl } from "./control";
 import { correrCortina, type Tipo } from "./cortina";
 import { fuegos, limpiarFuegos } from "./fuegos";
 import { rafaga } from "./nieve";
@@ -14,12 +15,7 @@ import { alternarSilencio, barrido, cascabeles, fanfarria, iniciarAudio, latido,
 type Estado = "historia" | "vitrina" | "entrando" | "espera" | "girando" | "revelando" | "premio" | "final";
 let ronda = 0;
 let estado: Estado;
-let pidioPantalla = false;
-const boton = (id: string) => document.getElementById(id) as HTMLButtonElement;
-
-function pantallaCompleta() {
-  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.()?.catch(() => {});
-}
+let finalListo = false;
 
 /** Con un solo premio no hay secuencia especial. */
 const esUltima = () => ganadores.length > 1 && ronda === ganadores.length - 1;
@@ -28,6 +24,9 @@ function pasarA(nuevo: Estado) {
   estado = document.body.dataset.estado = nuevo;
   document.body.classList.toggle("ultima", esUltima() && nuevo !== "final");
   permitirGiro(nuevo === "espera");
+  // Muchas TV solo envían OK si hay algo enfocado.
+  const foco = { historia: "historia", vitrina: "activar", espera: "girar", premio: "seguir", final: "reiniciar" }[nuevo as string];
+  if (foco) document.getElementById(foco)?.focus({ preventScroll: true });
 }
 
 function transicion(tipo: Tipo, alCubrir: () => void) {
@@ -38,11 +37,6 @@ function transicion(tipo: Tipo, alCubrir: () => void) {
 async function avanzarHistoria() {
   if (estado !== "historia") return;
   iniciarAudio();
-  if (!pidioPantalla) {
-    // En TV no hay tecla F: la primera pulsación intenta pasar a pantalla completa.
-    pidioPantalla = true;
-    pantallaCompleta();
-  }
   if (siguienteFrase()) {
     rafaga();
     return latido();
@@ -133,8 +127,9 @@ async function seguir() {
   fanfarria();
   explosion();
   fuegos(20000, true);
-  // Con control remoto, OK reinicia; la espera evita hacerlo sin querer.
-  setTimeout(() => { if (estado === "final") boton("reiniciar").focus(); }, 5000);
+  // La espera evita reiniciar sin querer con una pulsación de más.
+  finalListo = false;
+  setTimeout(() => { finalListo = true; }, 5000);
 }
 
 function reiniciar() {
@@ -155,29 +150,17 @@ function reiniciar() {
 for (const img of document.images) img.decode().catch(() => {});
 
 alPasarCarta(tic);
-document.getElementById("historia")!.onclick = avanzarHistoria;
-// Tocar en cualquier parte destapa lo que falte; activar requiere el botón.
-document.getElementById("vitrina")!.onclick = (e) => {
-  if (e.target === boton("activar") || !vitrinaLista()) activarRuleta();
-};
-boton("girar").onclick = girar;
-boton("seguir").onclick = seguir;
-boton("reiniciar").onclick = reiniciar;
-
-addEventListener("keydown", (e) => {
-  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
-  const tecla = e.key.toLowerCase();
-  // Enter: botón OK de la TV. AvPág: controles de presentación.
-  if ([" ", "enter", "pagedown"].includes(tecla)) {
-    if (estado === "final" && document.activeElement === boton("reiniciar")) return;
-    e.preventDefault();
-    if (estado === "historia") avanzarHistoria();
-    else if (estado === "vitrina") activarRuleta();
-    else if (estado === "premio") seguir();
-    else girar();
-  } else if (tecla === "f") {
+/** Un solo botón para todo: hace lo que toque según el momento. */
+escucharControl(() => {
+  if (estado === "historia") avanzarHistoria();
+  else if (estado === "vitrina") activarRuleta();
+  else if (estado === "espera") girar();
+  else if (estado === "premio") seguir();
+  else if (estado === "final" && finalListo) reiniciar();
+}, (tecla) => {
+  if (tecla === "f") {
     if (document.fullscreenElement) document.exitFullscreen();
-    else pantallaCompleta();
+    else document.documentElement.requestFullscreen?.()?.catch(() => {});
   } else if (tecla === "m") alternarSilencio();
   else if (tecla === "r") reiniciar();
 });

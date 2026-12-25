@@ -7,6 +7,11 @@ const luego = (f: () => void, ms: number) => relojes.push(window.setTimeout(f, m
 
 fichas.forEach((f, i) => f.style.setProperty("--orden", String(i)));
 
+function habilitar() {
+  activar.disabled = false;
+  activar.focus({ preventScroll: true });
+}
+
 function parar() {
   relojes.forEach(clearTimeout);
   relojes = [];
@@ -26,16 +31,18 @@ export function mostrarVitrina(ronda: number, ganadas: number[], alDestapar: () 
   vitrina.hidden = false;
   const inicio = fichas.length * 45 + 900;
   porDestapar.forEach((f, i) => luego(() => { f.classList.add("vista"); alDestapar(); }, inicio + i * ritmo));
-  luego(() => (activar.disabled = false), inicio + porDestapar.length * ritmo + 500);
+  luego(habilitar, inicio + porDestapar.length * ritmo + 500);
 }
 
 export const vitrinaLista = () => !activar.disabled;
 
 /** Destapa de una vez las que falten. */
 export function destaparTodo() {
+  // Insistir con OK no debe reiniciar la espera.
+  if (fichas.every((f) => f.classList.contains("vista"))) return;
   parar();
   fichas.forEach((f) => f.classList.add("vista"));
-  luego(() => (activar.disabled = false), 700);
+  luego(habilitar, 700);
 }
 
 /** Junta las cartas en el centro. */

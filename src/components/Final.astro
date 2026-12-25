@@ -17,9 +17,9 @@ const rejilla = `--ch:${ch};--fh:${Math.ceil(n / ch)};--cv:${cv};--fv:${Math.cei
 <style>
   #final{position:absolute;inset:0;z-index:5;overflow:hidden;background:#17040de6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vh;padding:3vh 3vw;animation:aparecer .25s}
   #final>*{position:relative}
-  h2{font-size:min(10vh,9vw);color:var(--oro);text-align:center}
+  h2{font-size:min(6.4vh,7vw);color:var(--oro);text-align:center}
   /* El ancho de carta lo limitan las columnas y también el alto repartido entre filas. */
-  #final-cartas{--c:var(--ch);--f:var(--fh);--w:min(38vh,80vw/var(--c),(58vh/var(--f) - 3vh)/1.32);display:flex;flex-wrap:wrap;justify-content:center;gap:3vh;max-width:calc(var(--c)*(var(--w) + 3vh))}
+  #final-cartas{--c:var(--ch);--f:var(--fh);--w:min(28vh,80vw/var(--c),(58vh/var(--f) - 3vh)/1.32);display:flex;flex-wrap:wrap;justify-content:center;gap:3vh;max-width:calc(var(--c)*(var(--w) + 3vh))}
   .ganadora{animation:caer .8s calc(var(--i)*.25s + .2s) cubic-bezier(.2,1.5,.4,1) both}
   .ganadora :global(.carta){box-shadow:0 0 0 .7vh var(--oro),0 0 9vh #ffc23366}
   #reiniciar{animation:aparecer .5s 1.8s both}

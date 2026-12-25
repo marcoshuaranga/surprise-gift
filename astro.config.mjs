@@ -4,5 +4,5 @@ import { defineConfig } from "astro/config";
 export default defineConfig({ 
   devToolbar: { enabled: false },
   // Navegadores de TV y proyectores suelen ir varias versiones atrás.
-  vite: { build: { target: "chrome87", cssTarget: "chrome87" } },
+  vite: { build: { target: "chrome79", cssTarget: "chrome79" } },
 });
