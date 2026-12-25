@@ -9,8 +9,9 @@ Sorprender a una persona proyectando en la pared una ruleta de productos que par
 
 ## Requisitos funcionales
 0. Presentar la sorpresa como una historia: portada, frases que avanza quien presenta y vitrina donde todos los productos se destapan uno a uno. Recién entonces se activa la ruleta.
-   Antes de cada giro siguiente se repite la antesala con frases propias y los productos ya ganados marcados.
+   Los giros intermedios son breves: una frase y directo a la ruleta. El último repite la antesala completa, con los productos ya ganados marcados.
    El último giro tiene su propia secuencia: escenario a oscuras, giro más largo que amaga con otra carta, y telón con redoble.
+   Ambientación navideña: nieve, guirnalda, fuegos artificiales en los premios y una transición temática en cada cambio de escena (`Navidad.astro`, `scripts/{cortina,nieve,fuegos}.ts`).
 1. Mostrar de 10 a 15 productos (admite otras cantidades) como cartas con título e imagen.
 2. Definir en un solo archivo los productos y los ganadores, en orden de salida.
 3. Hacer un giro por ganador: 3 ganadores, 3 giros.

@@ -6,7 +6,10 @@ import { mostrarFinal, ocultarFinal } from "./final";
 import { explosion, limpiarConfeti } from "./confeti";
 import { mostrarHistoria, ocultarHistoria, siguienteFrase } from "./historia";
 import { destaparTodo, mostrarVitrina, ocultarVitrina, recogerVitrina, vitrinaLista } from "./vitrina";
-import { alternarSilencio, barrido, fanfarria, iniciarAudio, latido, redoble, tic } from "./sonido";
+import { correrCortina, type Tipo } from "./cortina";
+import { fuegos, limpiarFuegos } from "./fuegos";
+import { rafaga } from "./nieve";
+import { alternarSilencio, barrido, cascabeles, fanfarria, iniciarAudio, latido, redoble, tic } from "./sonido";
 
 type Estado = "historia" | "vitrina" | "entrando" | "espera" | "girando" | "revelando" | "premio" | "final";
 let ronda = 0;
@@ -27,7 +30,12 @@ function pasarA(nuevo: Estado) {
   permitirGiro(nuevo === "espera");
 }
 
-function avanzarHistoria() {
+function transicion(tipo: Tipo, alCubrir: () => void) {
+  cascabeles();
+  return correrCortina(tipo, alCubrir);
+}
+
+async function avanzarHistoria() {
   if (estado !== "historia") return;
   iniciarAudio();
   if (!pidioPantalla) {
@@ -35,10 +43,31 @@ function avanzarHistoria() {
     pidioPantalla = true;
     pantallaCompleta();
   }
-  if (siguienteFrase()) return latido();
+  if (siguienteFrase()) {
+    rafaga();
+    return latido();
+  }
+  pasarA("entrando");
+  if (ronda > 0 && !esUltima()) {
+    // Giro intermedio: sin vitrina, para no alargar la espera.
+    barrido();
+    ocultarHistoria();
+    return entrarRuleta(1300);
+  }
+  await transicion("trineo", () => {
+    mostrarVitrina(ronda, ganadores.slice(0, ronda).map((g) => g - 1), tic);
+    ocultarHistoria();
+  });
   pasarA("vitrina");
-  mostrarVitrina(ronda, ganadores.slice(0, ronda).map((g) => g - 1), tic);
-  ocultarHistoria();
+}
+
+/** Sube la rueda y habilita el giro tras ms. */
+function entrarRuleta(ms: number) {
+  document.body.classList.add("entra");
+  setTimeout(() => {
+    document.body.classList.remove("entra");
+    pasarA("espera");
+  }, ms);
 }
 
 async function activarRuleta() {
@@ -47,12 +76,11 @@ async function activarRuleta() {
   pasarA("entrando");
   barrido();
   await recogerVitrina();
-  ocultarVitrina();
-  document.body.classList.add("entra");
-  setTimeout(() => {
-    document.body.classList.remove("entra");
-    pasarA("espera");
-  }, 1300);
+  await transicion("baston", () => {
+    ocultarVitrina();
+    document.body.classList.add("entra");
+  });
+  entrarRuleta(450);
 }
 
 async function girar() {
@@ -77,25 +105,34 @@ async function girar() {
   mostrarPremio(ronda);
   fanfarria();
   explosion();
+  fuegos(ultima ? 7000 : 4000);
   if (ultima) setTimeout(explosion, 1000);
   // Evita saltarse el premio con una pulsación de más.
   setTimeout(() => pasarA("premio"), 1800);
 }
 
-function seguir() {
+async function seguir() {
   if (estado !== "premio") return;
-  ocultarPremio();
-  llenarHueco(ronda);
-  if (++ronda < ganadores.length) {
+  pasarA("entrando");
+  const quedan = ronda + 1 < ganadores.length;
+  await transicion(quedan ? "copos" : "baston", () => {
+    ocultarPremio();
+    limpiarConfeti();
+    limpiarFuegos();
+    llenarHueco(ronda);
+    ronda++;
     // Cada premio repite la antesala completa para recuperar el suspenso.
-    mostrarHistoria(ronda);
+    if (quedan) mostrarHistoria(ronda);
+    else mostrarFinal();
+  });
+  if (quedan) {
     latido();
     return pasarA("historia");
   }
   pasarA("final");
-  mostrarFinal();
   fanfarria();
   explosion();
+  fuegos(20000, true);
   // Con control remoto, OK reinicia; la espera evita hacerlo sin querer.
   setTimeout(() => { if (estado === "final") boton("reiniciar").focus(); }, 5000);
 }
@@ -107,6 +144,7 @@ function reiniciar() {
   limpiarGanadas();
   limpiarBandeja();
   limpiarConfeti();
+  limpiarFuegos();
   ocultarVitrina();
   ronda = 0;
   mostrarHistoria(0);

@@ -53,6 +53,26 @@ export function latido() {
   nota(65, 0.28, 0.3, "sine", 0.7, 38);
 }
 
+/** Cascabeles del trineo. */
+export function cascabeles() {
+  for (let i = 0; i < 12; i++) {
+    const t = i * 0.15;
+    const fuerte = i % 2 ? 0.05 : 0.09;
+    nota(2637, t, 0.12, "triangle", fuerte);
+    nota(3520, t + 0.015, 0.1, "triangle", fuerte * 0.7);
+    nota(4435, t + 0.03, 0.08, "sine", fuerte * 0.5);
+  }
+}
+
+export function cohete() {
+  nota(500, 0, 0.7, "sine", 0.035, 1700);
+}
+
+export function estallido() {
+  nota(120, 0, 0.5, "sine", 0.45, 32);
+  for (let i = 0; i < 7; i++) nota(1500 + Math.random() * 2500, 0.08 + Math.random() * 0.5, 0.03, "square", 0.025);
+}
+
 /** Redoble que crece durante unos 3,4 s. */
 export function redoble() {
   for (let t = 0; t < 3.4; t += 0.06) nota(150 + Math.random() * 30, t, 0.07, "triangle", 0.06 + t * 0.12, 90);

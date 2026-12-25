@@ -16,7 +16,8 @@ let cuadro = 0; // 0 = bucle parado
 let antes = 0;
 
 function medir() {
-  const escala = Math.min(devicePixelRatio || 1, 2);
+  // Como mucho 1080 líneas: en una TV 4K dibujar más solo quita fluidez.
+  const escala = Math.min(devicePixelRatio || 1, 2, Math.max(1, 1080 / innerHeight));
   const ancho = Math.round(innerWidth * escala);
   const alto = Math.round(innerHeight * escala);
   // Asignar el tamaño borra el lienzo: solo si cambió.

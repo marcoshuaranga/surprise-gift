@@ -1,0 +1,61 @@
+---
+const luces = Array.from({ length: 24 }, (_, i) => i);
+const colores = ["#e8364f", "#ffc233", "#2fbf71", "#4aa8ff"];
+const renos = [0, 1, 2];
+---
+<div id="guirnalda" aria-hidden="true">
+  {luces.map((i) => <i style={`--luz:${colores[i % 4]};--baja:${[0.6, 1.5, 1.9, 1.5][i % 4]}vh;animation-delay:${(i % 4) * -0.55}s`}></i>)}
+</div>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<canvas id="fuegos" aria-hidden="true"></canvas>
+
+<div id="cortina" aria-hidden="true" hidden>
+  <div class="panel trineo">
+    <svg viewBox="0 0 620 170">
+      <g fill="none" stroke="#ffc233" stroke-width="2.5"><path d="M150 92Q300 118 575 70"/></g>
+      {renos.map((r) => (
+        <g transform={`translate(${215 + r * 125} ${48 - r * 12}) rotate(-7)`} fill="#fff4dc" stroke="#fff4dc" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke="none" d="M8 46C10 32 28 31 46 33C58 34 66 28 72 14L84 8C92 8 101 13 104 18C104 22 99 24 90 23C85 34 82 48 70 56C56 62 34 60 22 60C12 60 7 54 8 46Z"/>
+          <path fill="none" stroke-width="5" d="M66 54L88 62L100 54M60 57L80 72L93 68M18 54L4 70L-10 68M24 57L14 76L0 80M9 44L2 38"/>
+          <path fill="none" stroke-width="3" d="M79 9C74 0 76 -8 70 -16M75 -3L64 -6M83 8C84 -2 90 -6 90 -16M85 -3L97 -8"/>
+          <circle cx="104" cy="18" r={r === 2 ? 5 : 2.5} fill={r === 2 ? "#ff2d4a" : "#2a0716"} stroke="none"/>
+        </g>
+      ))}
+      <path fill="#7a4a21" d="M52 82C34 60 48 26 80 22C100 20 108 32 98 44C88 56 80 70 74 84Z"/>
+      <path fill="#2fbf71" d="M66 34h26v24H66z"/><path fill="#ffc233" d="M76 34h6v24h-6z"/>
+      <path fill="#d4213d" d="M104 84C100 58 106 42 122 42C138 42 146 60 144 84Z"/>
+      <circle cx="124" cy="34" r="11" fill="#ffd9b8"/><path fill="#fff" d="M113 36C114 54 136 56 136 36C130 42 119 42 113 36Z"/>
+      <path fill="#d4213d" d="M112 29C112 12 128 8 138 14C132 16 135 22 136 29Z" transform="rotate(-8 124 24)"/><circle cx="107" cy="18" r="5" fill="#fff"/><path stroke="#fff" stroke-width="6" stroke-linecap="round" d="M113 29L135 27"/>
+      <path fill="#e8364f" d="M36 74C60 88 112 84 128 72C140 62 156 62 166 72C160 96 150 116 122 116H72C50 116 36 100 36 74Z"/>
+      <path fill="none" stroke="#ffc233" stroke-width="6" stroke-linecap="round" d="M36 130H152C174 130 182 116 172 106M66 116V130M126 116V130"/>
+    </svg>
+  </div>
+  <div class="panel baston"></div>
+  <div class="panel copos"></div>
+</div>
+<style>
+  #guirnalda{position:absolute;inset:0 0 auto;z-index:6;height:1.4vh;display:flex;justify-content:space-around;pointer-events:none;border-bottom:.3vh solid #0f5c3a}
+  #guirnalda i{width:1.5vh;height:2.2vh;flex:none;margin-top:var(--baja);border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--luz);box-shadow:0 0 1.8vh .3vh var(--luz);animation:parpadeo 2.2s ease-in-out infinite}
+  @keyframes parpadeo{50%{opacity:.25}}
+  @media(max-aspect-ratio:1/1){#guirnalda i:nth-child(n+13){display:none}}
+  canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #nieve{z-index:6}
+  #fuegos{z-index:7}
+  #cortina{position:absolute;inset:0;z-index:8;overflow:hidden}
+  .panel{display:none;position:absolute;animation-duration:2.1s;animation-timing-function:linear;animation-fill-mode:both}
+  [data-tipo=trineo] .trineo,[data-tipo=baston] .baston,[data-tipo=copos] .copos{display:block}
+  /* Cada panel mide 180 % de la pantalla: la tapa por completo a mitad del recorrido. */
+  .trineo,.baston{top:0;left:0;width:180vw;height:100%}
+  .trineo{animation-name:derecha;background-color:#0b1f3f;background-image:radial-gradient(circle,#fff 0 .22vh,transparent .3vh),radial-gradient(circle,#ffe9a8 0 .32vh,transparent .42vh);background-size:13vh 11vh,29vh 23vh;background-position:0 0,7vh 9vh;box-shadow:0 0 12vh 6vh #0b1f3f}
+  .trineo svg{position:absolute;left:calc(100% - 6vw);top:28vh;width:min(60vw,120vh);filter:drop-shadow(0 0 2vh #ffc23399)}
+  .baston{animation-name:izquierda;background:repeating-linear-gradient(115deg,#d4213d 0 11vh,#fff6ee 11vh 22vh,#0f7a49 22vh 26vh,#fff6ee 26vh 37vh);box-shadow:0 0 6vh #000a}
+  .copos{animation-name:arriba;left:0;top:0;width:100%;height:180vh;background:linear-gradient(#f4f9ff,#c9def2 50%,#f4f9ff)}
+  .copos::before,.copos::after{content:"";position:absolute;left:-6vh;right:-6vh;height:12vh;background:radial-gradient(circle,#f4f9ff 5.8vh,transparent 6vh) 0 0/16vh 12vh,radial-gradient(circle,#f4f9ff 4.6vh,transparent 4.8vh) 8vh 1vh/16vh 12vh}
+  .copos::before{top:-6vh}
+  .copos::after{bottom:-6vh}
+  @keyframes derecha{from{transform:translateX(-245vw)}to{transform:translateX(105vw)}}
+  @keyframes izquierda{from{transform:translateX(105vw)}to{transform:translateX(-190vw)}}
+  @keyframes arriba{from{transform:translateY(112vh)}to{transform:translateY(-195vh)}}
+  @keyframes fundido{0%,100%{opacity:0}45%,65%{opacity:1}}
+  @media(prefers-reduced-motion:reduce){.panel{animation-name:fundido}#guirnalda i{animation:none}}
+</style>

@@ -13,15 +13,15 @@ export const mensajeFinal = "¡Todo esto es tuyo, Chiquis!";
 
 /** Antes del primer giro. */
 export const historia = [
-  "Chiquis…",
+  "Feliz Navidad, Chiquis",
   "¿Creíste que venía con las manos vacías?",
   "Pero tu hombre resuelve",
   "Aquí tienes una sorpresa",
   "{total} regalos… y solo {premios} serán tuyos",
   "Que la suerte decida",
 ];
-/** Antes de cada giro intermedio. */
-export const entrePremios = ["¿Pensaste que eso era todo, Chiquis?", "Tu hombre todavía no termina", "Quedan {quedan} premios"];
+/** Antes de cada giro intermedio: breve, pasa directo a la ruleta sin volver a mostrar los productos. */
+export const entrePremios = ["¿Pensaste que eso era todo, Chiquis?"];
 /** Antes del último giro. */
 export const antesDelUltimo = ["Respira, Chiquis…", "Ya solo queda un regalo", "El último giro", "Cruza los dedos"];
 /** Telón antes de revelar el último premio. */

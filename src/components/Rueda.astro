@@ -28,7 +28,7 @@ const k = 1.08 / (2 * Math.tan(Math.PI / total));
   #escena{--h:calc(var(--w)*1.32);--r:calc(var(--w)*(var(--k) - .1));position:absolute;inset:0;overflow:hidden}
   #rueda{position:absolute;left:50%;top:calc(var(--arriba) + var(--h) + var(--w)*var(--k));width:0;height:0;will-change:transform}
   #disco{--ultimo:transparent;position:absolute;width:calc(var(--r)*2);height:calc(var(--r)*2);left:calc(var(--r)*-1);top:calc(var(--r)*-1);border-radius:50%;border:1.8vh solid var(--oro);
-    background:radial-gradient(circle,transparent 60%,#17040d66 100%),conic-gradient(from calc(var(--paso)*-.5),transparent calc(360deg - var(--paso)),var(--ultimo) 0),repeating-conic-gradient(from calc(var(--paso)*-.5),var(--rojo) 0 var(--paso),#8f1538 0 calc(var(--paso)*2))}
+    background:radial-gradient(circle,transparent 60%,#17040d66 100%),conic-gradient(from calc(var(--paso)*-.5),transparent calc(360deg - var(--paso)),var(--ultimo) 0),repeating-conic-gradient(from calc(var(--paso)*-.5),var(--rojo) 0 var(--paso),#0f5c3a 0 calc(var(--paso)*2))}
   /* Con ranuras impares, el primer y el último gajo serían iguales. */
   #disco.impar{--ultimo:#e07a1f}
   .foco{position:absolute;width:1.1vh;height:1.1vh;margin:-.55vh;border-radius:50%;background:#fff;box-shadow:0 0 1.4vh .3vh #fff3c0;transform:rotate(var(--a)) translateY(calc(var(--r)*-1 + .9vh))}
