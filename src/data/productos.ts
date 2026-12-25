@@ -32,6 +32,9 @@ export const titulosVitrina = { primero: "¿Cuáles te tocarán?", intermedio: "
 /** Productos donde se detiene la ruleta, en orden de salida (el 1 es el primero de la lista). */
 export const ganadores: number[] = [4, 11, 7];
 
-// Datos de prueba (Faker). Al tener los reales, reemplazar por:
-// [{ titulo: "Perfume", imagen: "perfume.jpg" }, ...]
-export const productos: Producto[] = productosPrueba;
+const reales: Producto[] = [
+  { titulo: "Botella Germ x Coca-Cola", imagen: "botella-germ-coca-cola.jpg" },
+];
+
+// Mientras faltan productos reales, se completa hasta 15 con los de prueba.
+export const productos: Producto[] = [...reales, ...productosPrueba.slice(reales.length)];
