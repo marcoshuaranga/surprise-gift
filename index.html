@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>La ruleta de los regalos</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23ffc233'/><path d='M16 16V1a15 15 0 0 1 13 8zM16 16v15a15 15 0 0 1-13-8z' fill='%23e8364f'/></svg>">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header>
+  <h1 id="titulo"></h1>
+  <div id="bandeja" aria-label="Premios ganados"></div>
+</header>
+
+<main id="escena">
+  <div id="puntero" aria-hidden="true"></div>
+  <div id="rueda" aria-hidden="true"><div id="disco"></div></div>
+  <button id="girar" type="button">Girar</button>
+</main>
+
+<section id="premio" aria-live="assertive" hidden>
+  <div class="rayos"></div><div class="onda"></div>
+  <p id="premio-num"></p>
+  <div id="premio-carta"></div>
+  <button id="seguir" type="button"></button>
+</section>
+
+<section id="final" hidden>
+  <div class="rayos"></div>
+  <h2 id="final-titulo"></h2>
+  <div id="final-cartas"></div>
+  <button id="reiniciar" type="button">Volver a empezar</button>
+</section>
+
+<div id="destello"></div>
+<canvas id="confeti" aria-hidden="true"></canvas>
+<p id="error" role="alert" hidden></p>
+
+<script src="productos.js"></script>
+<script src="ruleta.js"></script>
+</body>
+</html>
