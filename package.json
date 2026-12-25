@@ -9,8 +9,7 @@
     "dev": "astro dev",
     "check": "astro check",
     "build": "astro build",
-    "preview": "astro preview",
-    "prueba:productos": "node herramientas/productos-prueba.mjs"
+    "preview": "astro preview"
   },
   "dependencies": {
     "@fontsource-variable/outfit": "^5.3.1",
@@ -20,7 +19,6 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@faker-js/faker": "^10.6.0",
     "typescript": "^5.9.3"
   }
 }

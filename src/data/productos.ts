@@ -1,5 +1,3 @@
-import productosPrueba from "./productos-prueba.json";
-
 // ESTE ES EL ÚNICO ARCHIVO QUE HAY QUE EDITAR.
 export interface Producto {
   titulo: string;
@@ -32,7 +30,7 @@ export const titulosVitrina = { primero: "¿Cuáles te tocarán?", intermedio: "
 /** Productos donde se detiene la ruleta, en orden de salida (el 1 es el primero de la lista). */
 export const ganadores: number[] = [4, 11, 7];
 
-const reales: Producto[] = [
+export const productos: Producto[] = [
   { titulo: "Botella Germ x Coca-Cola", imagen: "botella-germ-coca-cola.jpg" },
   { titulo: "Labial MAC Lustreglass", imagen: "labial-mac.jpg" },
   { titulo: "Cartera Aldo City Winta", imagen: "cartera-aldo.jpg" },
@@ -40,8 +38,14 @@ const reales: Producto[] = [
   { titulo: "Crossbody Millie Crepier", imagen: "crossbody-millie-crepier.jpg" },
   { titulo: "Tote Alma Crepier", imagen: "tote-alma-crepier.jpg" },
   { titulo: "Aceite capilar Kérastase", imagen: "aceite-kerastase.jpg" },
-  { titulo: "Zapatillas Converse", imagen: "zapatillas-converse.jpg" },
+  { titulo: "Converse All Star blancas", imagen: "zapatillas-converse.jpg" },
+  { titulo: "Sandalias Viale", imagen: "sandalias-viale.jpg" },
+  { titulo: "Lentes de sol Aldo", imagen: "lentes-aldo.jpg" },
+  { titulo: "Converse Chuck 70 negras", imagen: "converse-chuck-70.jpg" },
+  { titulo: "AirPods Pro 3", imagen: "airpods-pro-3.jpg" },
+  { titulo: "Calendario Bioderma", imagen: "calendario-bioderma.jpg" },
+  // Faltan las fotos de estos tres.
+  { titulo: "Portacosmético Andara" },
+  { titulo: "Tote Cayetana Crepier" },
+  { titulo: "Set x2 Lima Crepier" },
 ];
-
-// Mientras faltan productos reales, se completa hasta 15 con los de prueba.
-export const productos: Producto[] = [...reales, ...productosPrueba.slice(reales.length)];
