@@ -66,6 +66,7 @@ async function avanzarHistoria() {
     return entrarRuleta(1300);
   }
   await transicion("trineo", () => {
+    ponerMusica("sala"); // el beat entra a la vez que las tarjetas
     mostrarVitrina(ronda, ganadores.slice(0, ronda).map((g) => g - 1));
     ocultarHistoria();
   });

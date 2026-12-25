@@ -51,7 +51,7 @@ function ceder(nivel: number, dura: number) {
   const t = audio.currentTime;
   fondo.gain.cancelScheduledValues(t);
   fondo.gain.setTargetAtTime(nivel, t, 0.05);
-  fondo.gain.setTargetAtTime(1, t + dura, 0.25);
+  fondo.gain.setTargetAtTime(1, t + dura, 0.12);
 }
 
 /** Una carta pasa bajo la flecha. */
@@ -60,10 +60,10 @@ export function tic() {
   nota(1100, 0, 0.045, "triangle", 0.13);
 }
 
-/** Cascabeles del trineo, al pasar una cortina. */
+/** Cascabeles al pasar una cortina; callan antes de que tape la pantalla (1,2 s). */
 export function cascabeles() {
-  ceder(0.4, 1.3);
-  for (let i = 0; i < 9; i++) {
+  ceder(0.4, 0.85);
+  for (let i = 0; i < 7; i++) {
     const fuerte = i % 2 ? 0.025 : 0.045;
     nota(2637, i * 0.15, 0.12, "triangle", fuerte);
     nota(3520, i * 0.15 + 0.015, 0.1, "triangle", fuerte * 0.7);

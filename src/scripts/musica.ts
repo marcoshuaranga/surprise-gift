@@ -7,7 +7,7 @@ export const COMPAS = (60 / 91.5) * 4; // segundos
 const MARGEN = 0.25; // música repetida a cada lado, para que el empalme no se note
 /** Acompañamiento: sube con el viaje, pero nunca acapara. */
 const VOLUMEN: Record<Pista, number> = {
-  intro: 0.6, sala: 0.5, concurso: 0.42, giro: 0.36, ultimo: 0.42, fiesta: 0.26, final: 0.28, fanfarria: 0.36, redoble: 0.6,
+  intro: 0.6, sala: 0.42, concurso: 0.46, giro: 0.44, ultimo: 0.42, fiesta: 0.26, final: 0.28, fanfarria: 0.36, redoble: 0.6,
 };
 
 export type Escena = keyof typeof BUCLES;
@@ -38,8 +38,9 @@ function sonar(pista: Pista | null) {
   const ahora = ctx.currentTime;
   const bucle = pista && pista in BUCLES ? BUCLES[pista as Escena] : 0;
   const cuando = ahora + (sonando ? RELEVO : 0);
+  // "sala" entra desde su primer golpe, para marcar que empieza el juego.
   // Todas las partes van al mismo tempo: la nueva entra en el punto del compás donde iba la anterior.
-  const fase = sonando && bucle && sonando.pista in BUCLES ? (cuando - sonando.inicio) % COMPAS : 0;
+  const fase = sonando && bucle && sonando.pista in BUCLES && pista !== "sala" ? (cuando - sonando.inicio) % COMPAS : 0;
   if (sonando) {
     sonando.volumen.gain.setTargetAtTime(0, ahora, RELEVO / 5);
     sonando.fuente.stop(cuando);

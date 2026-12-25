@@ -143,21 +143,21 @@ def intro(m, c, k):
     m.d(c, (0, 4, 8, 12), CASCABEL, 58); m.d(c, (2, 6, 10, 14), CASCABEL, 38)
     m.n("cuerdas", c, 0, a, 16, 42)
 def sala(m, c, k):
-    """Productos: el piano toma el tema y el ritmo del concurso ya se insinúa."""
-    b, a = P[k]; s = k // 2
-    colchon(m, c, k, 60 + 3 * s, ("cuerdas",)); tema(m, c, k, ("piano",), 100); tema(m, c, k, ("celesta",), 88, 12)
-    for q in (0, 3, 6, 8, 11, 14): m.n("piano", c, q, [b + 12] if q in (0, 8) else a, 2, 74)
-    for q in (0, 5, 8, 13): m.n("pizz", c, q, b + 12, 1.5, 96)
-    ritmo(m, c, .26 + .05 * s, .12 + .05 * s, 0, .16, .35)
-    m.d(c, (0, 4, 8, 12), CASCABEL, 50)
+    """Productos: empieza el juego. Un silbatazo da la entrada y el beat ya se oye claro."""
+    b, a = P[k]
+    ritmo(m, c, .62, .5, .2 if k % 2 else 0, .3, .5); bajo(m, c, k, 84)
+    if k == 0: m.g(c, (0, 4), LARGO, .34); m.g(c, (8, 10, 12), CORTO, .3); m.d(c, (0,), CRASH, 70)
+    tema(m, c, k, ("piano",), 98); tema(m, c, k, ("xil",), 84, 12, 1.3)
+    for q in (3, 6, 11, 14): m.n("piano", c, q, a, 1.2, 74)
+    m.d(c, (0, 4, 8, 12), CASCABEL, 46)
 def concurso(m, c, k):
-    """Ruleta lista para girar: aparecen el silbato y los tambores."""
-    ritmo(m, c, .6, .5, .3, .3, .6); bajo(m, c, k, 78); tema(m, c, k, ("xil",), 84, 12, 1.3); colchon(m, c, k, 40, ("cuerdas",))
+    """Ruleta lista para girar: silbato constante, palmas y más cuerpo."""
+    ritmo(m, c, .75, .65, .36, .32, .6, .3); bajo(m, c, k, 90); tema(m, c, k, ("xil",), 90, 12, 1.3); colchon(m, c, k, 46, ("cuerdas",))
 def giro(m, c, k):
-    i = min(3, k + 1); g = .6 + .13 * i
-    ritmo(m, c, g, g * .85, .3 + .15 * i, .3, .6, .25 * i); bajo(m, c, k, 78 + 8 * i); tema(m, c, k, ("xil",), 84 + 7 * i, 12, 1.3)
-    colchon(m, c, k, 40 + 4 * i, ("cuerdas",))
-    if i > 1: arpegio(m, c, k, "celesta", 66)
+    i = min(3, k + 1); g = .75 + .1 * i
+    ritmo(m, c, g, g * .9, .36 + .12 * i, .34, .7, .3 + .17 * i); bajo(m, c, k, 90 + 6 * i); tema(m, c, k, ("xil",), 92 + 5 * i, 12, 1.3)
+    colchon(m, c, k, 46 + 4 * i, ("cuerdas",))
+    if i > 1: arpegio(m, c, k, "celesta", 72)
 def fiesta(m, c, k):
     j = k + 4; ritmo(m, c, 1.05, 1, .75, .4, .8, .8); bajo(m, c, j, 110)
     if k == 2: return ocho_golpes(m, c)
