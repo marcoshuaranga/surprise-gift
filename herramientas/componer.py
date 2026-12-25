@@ -19,8 +19,8 @@ PASO = 60 / BPM / 4  # semicorchea, en segundos
 MARGEN = 0.25  # música repetida a cada lado, para que el bucle no se note
 HH, CRASH = 82, 49  # sacudidor y platillo del banco de sonidos
 # nombre: (canal, programa, volumen, paneo, reverberación)
-INSTR = {"bajo": (0, 38, 112, 64, 0), "ocarina": (1, 79, 84, 70, 90), "celesta": (2, 8, 108, 50, 75), "arpa": (3, 46, 108, 40, 70),
-         "cuerdas": (4, 48, 92, 64, 80), "bronce": (5, 61, 115, 55, 25), "flauta": (6, 73, 96, 70, 75), "pizz": (7, 45, 108, 50, 45),
+INSTR = {"bajo": (0, 38, 112, 64, 0), "celesta": (2, 8, 108, 50, 75), "arpa": (3, 46, 108, 40, 70),
+         "cuerdas": (4, 48, 92, 64, 80), "bronce": (5, 61, 115, 55, 25), "piano": (6, 0, 112, 60, 70), "pizz": (7, 45, 108, 50, 45),
          "tpt": (8, 56, 110, 70, 25), "bateria": (9, 0, 118, 64, 12), "fantasia": (10, 88, 80, 64, 85), "xil": (11, 13, 112, 74, 20),
          "glock": (12, 9, 90, 84, 70), "corno": (13, 60, 98, 56, 75), "tremolo": (14, 44, 96, 64, 50), "timbal": (15, 47, 112, 64, 60)}
 rng, azar = np.random.default_rng(3), random.Random(7)
@@ -127,24 +127,27 @@ def ocho_golpes(m, c):
     m.g(c, CORCHEAS, PALMA, .45)
 
 # --- Partes: cada función escribe el compás k de su bucle en el compás c ---
+# Inicio: el mismo arranque y ritmo del TEMA, en menor y con notas cromáticas que le dan el aire de hechizo.
+P_MAGIA = [(33, [57, 60, 64]), (29, [57, 60, 65]), (38, [57, 62, 65]), (28, [56, 59, 64]), (33, [57, 60, 64]), (34, [58, 62, 65]), (28, [56, 62, 64]), (33, [57, 60, 64])]
+MAGIA = [((0, 69, 3), (3, 72, 3), (6, 76, 6), (12, 75, 2), (14, 76, 2)), ((0, 77, 6), (6, 76, 2), (8, 72, 8)),
+         ((0, 74, 3), (3, 77, 3), (6, 81, 6), (12, 80, 2), (14, 81, 2)), ((0, 80, 6), (6, 76, 2), (8, 71, 8)),
+         ((0, 69, 3), (3, 72, 3), (6, 76, 6), (12, 75, 2), (14, 76, 2)), ((0, 77, 4), (4, 74, 4), (8, 70, 4), (12, 74, 4)),
+         ((0, 76, 3), (3, 80, 3), (6, 83, 6), (12, 81, 2), (14, 80, 2)), ((0, 81, 10),)]
 def intro(m, c, k):
-    """Frases: arpa espaciada, un fondo apenas presente y una ocarina que respira."""
-    b, a = P[k]
-    for q, n in ((0, b + 24), (4, a[1]), (6, a[2]), (8, a[0] + 12), (12, a[2])): m.n("arpa", c, q, n, 6, 78 if q == 0 else 64)
-    m.n("cuerdas", c, 0, [b + 24, a[2]], 16, 44)
-    if k % 8 not in (3, 7):
-        for q, n, d in TEMA[k]:
-            if q in (0, 6, 8): m.n("ocarina", c, q, n, d, 74)
-    else: m.n("ocarina", c, 0, 72, 10, 70)
+    """Frases: piano y celesta; en la segunda mitad asoma, muy leve, el bombo del concurso."""
+    b, a = P_MAGIA[k]
+    for q, n in zip(CORCHEAS, (b + 12, a[0], a[1], a[2], a[0] + 12, a[2], a[1], a[2])): m.n("piano", c, q, n, 4 if q else 14, 74 if q == 0 else 58)
+    for q, n, d in MAGIA[k]:
+        m.n("celesta", c, q, n + 12, d, 96)
+        if k >= 4: m.n("piano", c, q, n, d, 76)
+    if k >= 4: m.n("cuerdas", c, 0, [b + 24, a[2]], 16, 46); m.g(c, (0, 5, 8, 13), BOMBO, .10)
 def sala(m, c, k):
-    """Productos: empieza la aventura, con un pulso ligero."""
-    b, a = P[k]; s = k % 4
-    colchon(m, c, k, 72 + 2 * s); arpegio(m, c, k, "arpa", 90, 0); tema(m, c, k, ("flauta",), 84)
-    if k >= 4: tema(m, c, k, ("glock",), 76)
-    for q in (0, 4, 8, 12): m.n("pizz", c, q, b + 12 + (12 if q % 8 else 0), 1.5, 90)
-    for q in (2, 6, 10, 14): m.n("pizz", c, q, a, 1, 70)
-    m.d(c, CORCHEAS, HH, 44 + 4 * s); m.g(c, (0, 8), BOMBO, .2 + .04 * s)
-    if s >= 2: m.g(c, (4, 12), CONGA, .18); m.g(c, (6, 14), TAMBOR, .1)
+    """Productos: el piano toma el tema y el ritmo del concurso ya se insinúa."""
+    b, a = P[k]; s = k // 2
+    colchon(m, c, k, 60 + 3 * s, ("cuerdas",)); tema(m, c, k, ("piano",), 100); tema(m, c, k, ("celesta",), 88, 12)
+    for q in (0, 3, 6, 8, 11, 14): m.n("piano", c, q, [b + 12] if q in (0, 8) else a, 2, 74)
+    for q in (0, 5, 8, 13): m.n("pizz", c, q, b + 12, 1.5, 96)
+    ritmo(m, c, .26 + .05 * s, .12 + .05 * s, 0, .16, .35)
 def concurso(m, c, k):
     """Ruleta lista para girar: aparecen el silbato y los tambores."""
     ritmo(m, c, .6, .5, .3, .3, .6); bajo(m, c, k, 78); tema(m, c, k, ("xil",), 84, 12, 1.3); colchon(m, c, k, 40, ("cuerdas",))
@@ -179,7 +182,7 @@ def redoble(m, c):
 BUCLES = [(intro, 8), (sala, 8), (concurso, 4), (giro, 8), (fiesta, 4), (ultimo, 4), (final, 8)]
 TOQUES = [(fanfarria, 16 * PASO + .5), (redoble, 22 * PASO)]
 
-REALCE = {"intro": 2.4, "fanfarria": 1.3, "redoble": 1.35}  # partes con pocos sonidos, que quedan bajas
+REALCE = {"intro": 1.9, "fanfarria": 1.3, "redoble": 1.35}  # partes con pocos sonidos, que quedan bajas
 
 def exportar(nombre, x):
     x = np.clip(x * REALCE.get(nombre, 1), -.97, .97)
