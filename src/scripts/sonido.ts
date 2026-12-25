@@ -50,12 +50,6 @@ export function tic() {
   nota(1100, 0, 0.045, "triangle", 0.12);
 }
 
-/** Latido grave para la presentación. */
-export function latido() {
-  nota(75, 0, 0.22, "sine", 0.9, 45);
-  nota(65, 0.28, 0.3, "sine", 0.7, 38);
-}
-
 /** Cascabeles del trineo. */
 export function cascabeles() {
   for (let i = 0; i < 12; i++) {

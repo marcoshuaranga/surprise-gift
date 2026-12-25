@@ -8,10 +8,10 @@ import { mostrarHistoria, ocultarHistoria, siguienteFrase } from "./historia";
 import { destaparTodo, mostrarVitrina, ocultarVitrina, recogerVitrina, vitrinaLista } from "./vitrina";
 import { escucharControl } from "./control";
 import { correrCortina, type Tipo } from "./cortina";
-import { fanfarria, ponerMusica, redoble, type Escena } from "./musica";
+import { COMPAS, fanfarria, ponerMusica, redoble, type Escena } from "./musica";
 import { fuegos, limpiarFuegos } from "./fuegos";
 import { rafaga } from "./nieve";
-import { alternarSilencio, barrido, cascabeles, iniciarAudio, latido, tic } from "./sonido";
+import { alternarSilencio, barrido, cascabeles, iniciarAudio, tic } from "./sonido";
 
 type Estado = "historia" | "vitrina" | "entrando" | "espera" | "girando" | "revelando" | "premio" | "final";
 let ronda = 0;
@@ -28,12 +28,14 @@ function sonarSegun(momento: Estado) {
   const escenas: Record<string, Escena> = {
     historia: "intro",
     vitrina: "sala",
-    espera: esUltima() ? "ultimo" : "sala",
+    espera: esUltima() ? "ultimo" : "concurso",
     girando: esUltima() ? "ultimo" : "giro",
     premio: "fiesta",
-    final: "villancico",
+    final: "final",
   };
-  ponerMusica(escenas[momento]!, momento === "final" ? 2300 : 0);
+  // La fanfarria dura un compás; en "premio" ya pasaron 1,8 s de ella.
+  const tras = { premio: COMPAS * 1000 - 1800, final: COMPAS * 1000 }[momento as string] ?? 0;
+  ponerMusica(escenas[momento]!, tras);
 }
 
 function pasarA(nuevo: Estado) {
@@ -55,9 +57,7 @@ async function avanzarHistoria() {
   if (estado !== "historia") return;
   iniciarAudio();
   if (siguienteFrase()) {
-    rafaga();
-    if (esUltima()) latido();
-    return;
+    return rafaga();
   }
   pasarA("entrando");
   if (ronda > 0 && !esUltima()) {

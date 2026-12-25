@@ -1,10 +1,11 @@
 // Reproduce la música grabada (compuesta en herramientas/componer.py).
 import { mezcla } from "./sonido";
 
-/** Duración exacta de cada bucle, en segundos: la imprime componer.py. */
-const BUCLES = { intro: 17.142857, sala: 16, giro: 13.913043, ultimo: 17.142857, fiesta: 15.238095, villancico: 17.142857 };
+/** Compases de cada bucle, igual que en componer.py. */
+const BUCLES = { intro: 8, sala: 8, concurso: 4, giro: 8, fiesta: 4, ultimo: 4, final: 8 };
+export const COMPAS = (60 / 91.5) * 4; // segundos
 const MARGEN = 0.25; // música repetida a cada lado, para que el empalme no se note
-const VOLUMEN = 0.62;
+const VOLUMEN = 0.8;
 
 export type Escena = keyof typeof BUCLES;
 type Pista = Escena | "fanfarria" | "redoble";
@@ -21,7 +22,7 @@ async function cargar(ruta: string, url: string) {
 for (const [ruta, url] of Object.entries(urls)) cargar(ruta, url).catch(() => cargar(ruta, url).catch(() => {}));
 
 let deseada: Escena | null = null;
-let sonando: { escena: Escena; fuente: AudioBufferSourceNode; volumen: GainNode } | undefined;
+let sonando: { escena: Escena; fuente: AudioBufferSourceNode; volumen: GainNode; inicio: number } | undefined;
 let demora: number;
 
 /** Pone al día lo que suena; se reintenta hasta que haya audio y la pista esté lista. */
@@ -31,17 +32,21 @@ function actualizar() {
   const { ctx, entrada } = m;
   const buffer = deseada && pistas.get(deseada);
   if (deseada && !buffer) return;
+  // Todas las partes van al mismo tempo: la nueva entra en el punto del compás donde iba la anterior.
+  const fase = sonando && deseada ? (ctx.currentTime - sonando.inicio) % COMPAS : 0;
   if (sonando) {
-    sonando.volumen.gain.setTargetAtTime(0, ctx.currentTime, 0.06);
-    sonando.fuente.stop(ctx.currentTime + 0.5);
+    const cae = deseada ? 0.2 : 0.06;
+    sonando.volumen.gain.setTargetAtTime(0, ctx.currentTime, cae);
+    sonando.fuente.stop(ctx.currentTime + cae * 7);
     sonando = undefined;
   }
   if (!deseada || !buffer) return;
-  const fuente = new AudioBufferSourceNode(ctx, { buffer, loop: true, loopStart: MARGEN, loopEnd: MARGEN + BUCLES[deseada] });
-  const volumen = new GainNode(ctx, { gain: VOLUMEN });
+  const fuente = new AudioBufferSourceNode(ctx, { buffer, loop: true, loopStart: MARGEN, loopEnd: MARGEN + BUCLES[deseada] * COMPAS });
+  const volumen = new GainNode(ctx, { gain: 0 });
+  volumen.gain.setTargetAtTime(VOLUMEN, ctx.currentTime, deseada === "intro" ? 0.6 : fase ? 0.12 : 0.004);
   fuente.connect(volumen).connect(entrada);
-  fuente.start(0, MARGEN);
-  sonando = { escena: deseada, fuente, volumen };
+  fuente.start(0, MARGEN + fase);
+  sonando = { escena: deseada, fuente, volumen, inicio: ctx.currentTime - fase };
 }
 setInterval(actualizar, 60);
 
@@ -61,5 +66,5 @@ function toque(pista: Pista, volumen: number) {
   fuente.connect(new GainNode(m.ctx, { gain: volumen })).connect(m.entrada);
   fuente.start();
 }
-export const fanfarria = () => toque("fanfarria", 0.8);
+export const fanfarria = () => toque("fanfarria", 0.9);
 export const redoble = () => toque("redoble", 0.9);
