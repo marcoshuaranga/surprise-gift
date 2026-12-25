@@ -47,7 +47,7 @@ function nota(
 }
 
 export function tic() {
-  nota(1100, 0, 0.045, "square", 0.12);
+  nota(1100, 0, 0.045, "triangle", 0.12);
 }
 
 /** Latido grave para la presentación. */
@@ -76,21 +76,10 @@ export function estallido() {
   for (let i = 0; i < 7; i++) nota(1500 + Math.random() * 2500, 0.08 + Math.random() * 0.5, 0.03, "square", 0.025);
 }
 
-/** Redoble que crece durante unos 3,4 s. */
-export function redoble() {
-  for (let t = 0; t < 3.4; t += 0.06) nota(150 + Math.random() * 30, t, 0.07, "triangle", 0.06 + t * 0.12, 90);
-}
-
 /** Barrido ascendente al aparecer la ruleta. */
 export function barrido() {
-  nota(120, 0, 0.85, "sawtooth", 0.12, 900);
+  nota(120, 0, 0.85, "triangle", 0.14, 900);
   nota(160, 0.85, 0.9, "sine", 0.8, 35);
-}
-
-export function fanfarria() {
-  nota(160, 0, 0.9, "sine", 0.8, 35); // golpe grave
-  [523, 659, 784].forEach((f, i) => nota(f, 0.1 + i * 0.12, 0.22, "sawtooth", 0.09));
-  [523, 659, 784, 1047].forEach((f) => nota(f, 0.48, 1.4, "sawtooth", 0.06));
 }
 
 export function alternarSilencio() {

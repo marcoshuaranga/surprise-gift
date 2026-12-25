@@ -9,3 +9,9 @@ Ruleta de productos con resultado predefinido, hecha con Astro. Requisitos y arq
 Teclas: **Espacio**, **Enter** u **OK** del control remoto: girar / continuar · **F** pantalla completa · **M** silenciar · **R** reiniciar
 
 Desarrollo: `npm install`, `npm run dev`, `npm run check`, `npm run build`
+
+## Música
+
+Es original y se genera con `python3 herramientas/componer.py` (instrumentos: FluidR3 GM, licencia MIT).
+El único tema ajeno es *Jingle Bells* (1857), de dominio público. Si cambias el tempo o los compases de
+un bucle, copia la duración que imprime el script a `BUCLES` en `src/scripts/musica.ts`.

@@ -12,7 +12,7 @@ Sorprender a una persona proyectando en la pared una ruleta de productos que par
    Los giros intermedios son breves: una frase y directo a la ruleta. El último repite la antesala completa, con los productos ya ganados marcados.
    El último giro tiene su propia secuencia: escenario a oscuras, giro más largo que amaga con otra carta, y telón con redoble.
    Ambientación navideña: nieve, guirnalda, fuegos artificiales en los premios y una transición temática en cada cambio de escena (`Navidad.astro`, `scripts/{cortina,nieve,fuegos}.ts`).
-   Música original de concurso distinta en cada momento (`scripts/musica.ts`), con un villancico de dominio público en el final. Suena desde la primera pulsación.
+   Música original de concurso distinta en cada momento (compuesta en `herramientas/componer.py`, reproducida por `scripts/musica.ts`), con un villancico de dominio público en el final. Suena desde la primera pulsación.
 1. Mostrar de 10 a 15 productos (admite otras cantidades) como cartas con título e imagen.
 2. Definir en un solo archivo los productos y los ganadores, en orden de salida.
 3. Hacer un giro por ganador: 3 ganadores, 3 giros.

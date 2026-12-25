@@ -8,10 +8,10 @@ import { mostrarHistoria, ocultarHistoria, siguienteFrase } from "./historia";
 import { destaparTodo, mostrarVitrina, ocultarVitrina, recogerVitrina, vitrinaLista } from "./vitrina";
 import { escucharControl } from "./control";
 import { correrCortina, type Tipo } from "./cortina";
-import { ponerMusica, type Escena } from "./musica";
+import { fanfarria, ponerMusica, redoble, type Escena } from "./musica";
 import { fuegos, limpiarFuegos } from "./fuegos";
 import { rafaga } from "./nieve";
-import { alternarSilencio, barrido, cascabeles, fanfarria, iniciarAudio, latido, redoble, tic } from "./sonido";
+import { alternarSilencio, barrido, cascabeles, iniciarAudio, latido, tic } from "./sonido";
 
 type Estado = "historia" | "vitrina" | "entrando" | "espera" | "girando" | "revelando" | "premio" | "final";
 let ronda = 0;
@@ -26,14 +26,14 @@ function sonarSegun(momento: Estado) {
   if (momento === "entrando") return;
   if (momento === "revelando") return ponerMusica(null);
   const escenas: Record<string, Escena> = {
-    historia: "misterio",
+    historia: "intro",
     vitrina: "sala",
     espera: esUltima() ? "ultimo" : "sala",
     girando: esUltima() ? "ultimo" : "giro",
     premio: "fiesta",
     final: "villancico",
   };
-  ponerMusica(escenas[momento]!, momento === "final" ? 1900 : 0);
+  ponerMusica(escenas[momento]!, momento === "final" ? 2300 : 0);
 }
 
 function pasarA(nuevo: Estado) {
@@ -56,7 +56,8 @@ async function avanzarHistoria() {
   iniciarAudio();
   if (siguienteFrase()) {
     rafaga();
-    return latido();
+    if (esUltima()) latido();
+    return;
   }
   pasarA("entrando");
   if (ronda > 0 && !esUltima()) {
@@ -136,7 +137,6 @@ async function seguir() {
     else mostrarFinal();
   });
   if (quedan) {
-    latido();
     return pasarA("historia");
   }
   pasarA("final");
