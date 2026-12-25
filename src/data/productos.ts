@@ -7,17 +7,27 @@ export interface Producto {
   imagen?: string;
 }
 
-export const titulo = "La ruleta de los regalos";
-export const mensajeFinal = "¡Todo esto es tuyo!";
+export const titulo = "La ruleta de Chiquis";
+export const mensajeFinal = "¡Todo esto es tuyo, Chiquis!";
 
-/** Frases de la presentación: avanzas una por una mientras hablas. {total} y {premios} se completan solos. */
+// TEXTOS: avanzas las frases una por una mientras hablas.
+// {total}, {premios} y {quedan} se completan solos.
+
+/** Antes del primer giro. */
 export const historia = [
-  "Tengo una sorpresa para ti",
-  "Elegí {total} regalos pensando en ti",
-  "Pero solo {premios} serán tuyos…",
+  "Chiquis…",
+  "¿Creíste que venía con las manos vacías?",
+  "Pero tu hombre resuelve",
+  "Aquí tienes una sorpresa",
+  "{total} regalos… y solo {premios} serán tuyos",
   "Que la suerte decida",
 ];
-export const tituloVitrina = "¿Cuáles te tocarán?";
+/** Antes de cada giro intermedio. */
+export const entrePremios = ["¿Pensaste que eso era todo, Chiquis?", "Tu hombre todavía no termina", "Quedan {quedan} premios"];
+/** Antes del último giro. */
+export const antesDelUltimo = ["Respira, Chiquis…", "Solo falta uno", "Cruza los dedos"];
+
+export const titulosVitrina = { primero: "¿Cuáles te tocarán?", intermedio: "¿Cuál será el próximo?", ultimo: "¿Cuál será el último?" };
 
 /** Productos donde se detiene la ruleta, en orden de salida (el 1 es el primero de la lista). */
 export const ganadores: number[] = [4, 11, 7];

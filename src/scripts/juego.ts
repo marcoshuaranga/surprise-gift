@@ -4,7 +4,7 @@ import { limpiarBandeja, llenarHueco } from "./bandeja";
 import { mostrarPremio, ocultarPremio } from "./premio";
 import { mostrarFinal, ocultarFinal } from "./final";
 import { explosion, limpiarConfeti } from "./confeti";
-import { mostrarPortada, ocultarHistoria, siguienteFrase } from "./historia";
+import { mostrarHistoria, ocultarHistoria, siguienteFrase } from "./historia";
 import { destaparTodo, mostrarVitrina, ocultarVitrina, recogerVitrina, vitrinaLista } from "./vitrina";
 import { alternarSilencio, barrido, fanfarria, iniciarAudio, latido, tic } from "./sonido";
 
@@ -33,7 +33,7 @@ function avanzarHistoria() {
   }
   if (siguienteFrase()) return latido();
   pasarA("vitrina");
-  mostrarVitrina(tic);
+  mostrarVitrina(ronda, ganadores.slice(0, ronda).map((g) => g - 1), tic);
   ocultarHistoria();
 }
 
@@ -70,7 +70,12 @@ function seguir() {
   if (estado !== "premio") return;
   ocultarPremio();
   llenarHueco(ronda);
-  if (++ronda < ganadores.length) return pasarA("espera");
+  if (++ronda < ganadores.length) {
+    // Cada premio repite la antesala completa para recuperar el suspenso.
+    mostrarHistoria(ronda);
+    latido();
+    return pasarA("historia");
+  }
   pasarA("final");
   mostrarFinal();
   fanfarria();
@@ -88,7 +93,7 @@ function reiniciar() {
   limpiarConfeti();
   ocultarVitrina();
   ronda = 0;
-  mostrarPortada();
+  mostrarHistoria(0);
   pasarA("historia");
 }
 

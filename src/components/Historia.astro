@@ -1,6 +1,6 @@
 ---
-import { historia, titulo } from "../data/productos";
-import { completar } from "../lib/validar";
+import { antesDelUltimo, entrePremios, ganadores, historia, titulo } from "../data/productos";
+import { completar, segunRonda } from "../lib/validar";
 ---
 <section id="historia">
   <div id="portada">
@@ -8,7 +8,11 @@ import { completar } from "../lib/validar";
     <button id="empezar" type="button">Empezar</button>
   </div>
   <div id="frases" aria-live="polite">
-    {historia.map((f) => <p class="frase" hidden>{completar(f)}</p>)}
+    {ganadores.map((_, r) => (
+      <div class="ronda">
+        {segunRonda(r, historia, entrePremios, antesDelUltimo).map((f) => <p class="frase" hidden>{completar(f, r)}</p>)}
+      </div>
+    ))}
   </div>
   <i id="pista" aria-hidden="true" hidden></i>
 </section>

@@ -6,7 +6,7 @@ export function mostrarPremio(ronda: number) {
   $("premio").hidden = $("destello").hidden = false;
   $("premio-num").textContent = cartas.length > 1 ? `¡Premio ${ronda + 1}!` : "¡Premio!";
   cartas.forEach((c, i) => (c.hidden = i !== ronda));
-  $("seguir").textContent = ronda + 1 < cartas.length ? "Siguiente giro" : "Ver todos los premios";
+  $("seguir").textContent = ronda + 1 < cartas.length ? "Hay más…" : "Ver todos los premios";
 }
 
 export function ocultarPremio() {

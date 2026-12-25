@@ -1,6 +1,6 @@
 ---
-import { productos, tituloVitrina } from "../data/productos";
-import { completar } from "../lib/validar";
+import { ganadores, productos, titulosVitrina as t } from "../data/productos";
+import { completar, segunRonda } from "../lib/validar";
 import Carta from "./Carta.astro";
 
 const n = productos.length;
@@ -16,7 +16,7 @@ function mejor(forma: number) {
 const h = mejor(16 / 9), v = mejor(9 / 18);
 ---
 <section id="vitrina" hidden>
-  <h2>{completar(tituloVitrina)}</h2>
+  {ganadores.map((_, r) => <h2 hidden>{completar(segunRonda(r, t.primero, t.intermedio, t.ultimo), r)}</h2>)}
   <div id="fichas" style={`--ch:${h.c};--fh:${h.f};--cv:${v.c};--fv:${v.f}`}>
     {productos.map((_, i) => (
       <div class="ficha">
@@ -33,11 +33,14 @@ const h = mejor(16 / 9), v = mejor(9 / 18);
   #vitrina{position:absolute;inset:0;z-index:5;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:2.5vh 2vw 3vh;background:radial-gradient(ellipse 75% 85% at 50% 38%,var(--vino),var(--noche) 78%)}
   h2{font-size:min(7.5vh,7vw);color:var(--oro);text-align:center;animation:caer .8s both}
   #fichas{--c:var(--ch);--f:var(--fh);--w:min(calc(92vw/var(--c) - 1.6vh),calc((70vh/var(--f) - 1.8vh)/1.32));display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:1.6vh;width:calc((var(--w) + 1.7vh)*var(--c))}
-  .ficha{perspective:120vh;animation:repartir .5s calc(var(--orden,0)*45ms) cubic-bezier(.2,.9,.3,1) both}
+  .ficha{position:relative;perspective:120vh;animation:repartir .5s calc(var(--orden,0)*45ms) cubic-bezier(.2,.9,.3,1) both}
   .giro{position:relative;transform-style:preserve-3d;transform:rotateY(180deg);transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
   .vista .giro{transform:none}
   .giro :global(.carta),.dorso{-webkit-backface-visibility:hidden;backface-visibility:hidden}
   .giro :global(.carta){box-shadow:none}
+  .tuya .giro{transition:none}
+  .tuya :global(.foto),.tuya :global(b){opacity:.35}
+  .tuya::after{content:"¡Tuyo!";position:absolute;left:0;right:0;top:32%;text-align:center;font:400 calc(var(--w)*.25) var(--titular);color:var(--tinta);background:var(--oro);padding:.3vh 0 .6vh;transform:rotate(-10deg)}
   .dorso{position:absolute;inset:0;transform:rotateY(180deg);display:grid;place-items:center;border-radius:calc(var(--w)*.09);border:calc(var(--w)*.04) solid var(--oro);background:repeating-linear-gradient(45deg,#8f1538 0 1.4vh,#a51a42 0 2.8vh);color:var(--oro);font:400 calc(var(--w)*.6) var(--titular)}
   #activar{white-space:nowrap;font:400 min(4.2vh,6.5vw) var(--titular);padding:1.1vh 5vh 1.5vh;box-shadow:0 .8vh 0 #b36b00}
   #activar:disabled{opacity:0;pointer-events:none}

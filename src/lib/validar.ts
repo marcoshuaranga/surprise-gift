@@ -6,9 +6,16 @@ if (!ganadores.length || malos.length) {
 }
 if (new Set(ganadores).size !== ganadores.length) throw new Error('productos.ts: hay un ganador repetido');
 
-/** Rellena {total} y {premios} en los textos. */
-export const completar = (texto: string) =>
-  texto.replaceAll("{total}", String(productos.length)).replaceAll("{premios}", String(ganadores.length));
+/** Rellena {total}, {premios} y {quedan} (premios por salir en esa ronda). */
+export const completar = (texto: string, ronda = 0) =>
+  texto
+    .replaceAll("{total}", String(productos.length))
+    .replaceAll("{premios}", String(ganadores.length))
+    .replaceAll("{quedan}", String(ganadores.length - ronda));
+
+/** Elige el texto según la ronda: primera, intermedia o última. */
+export const segunRonda = <T>(ronda: number, primero: T, intermedio: T, ultimo: T) =>
+  ronda === 0 ? primero : ronda === ganadores.length - 1 ? ultimo : intermedio;
 
 const archivos = import.meta.glob<{ default: ImageMetadata }>("../assets/productos/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}", { eager: true });
 

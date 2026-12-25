@@ -1,6 +1,7 @@
 const vitrina = document.getElementById("vitrina")!;
 const activar = document.getElementById("activar") as HTMLButtonElement;
 const fichas = [...document.querySelectorAll<HTMLElement>(".ficha")];
+const titulos = vitrina.querySelectorAll<HTMLElement>("h2");
 let relojes: number[] = [];
 const luego = (f: () => void, ms: number) => relojes.push(window.setTimeout(f, ms));
 
@@ -11,13 +12,21 @@ function parar() {
   relojes = [];
 }
 
-/** Reparte las cartas boca abajo y las destapa una a una. */
-export function mostrarVitrina(alDestapar: () => void) {
+/** Reparte las cartas boca abajo y las destapa una a una; las ya ganadas salen marcadas. */
+export function mostrarVitrina(ronda: number, ganadas: number[], alDestapar: () => void) {
   ocultarVitrina();
+  titulos.forEach((t, r) => (t.hidden = r !== ronda));
+  fichas.forEach((f, i) => {
+    f.classList.toggle("tuya", ganadas.includes(i));
+    f.classList.toggle("vista", ganadas.includes(i));
+  });
+  // Después de la primera vez ya se conocen los productos: va más ágil.
+  const ritmo = ronda === 0 ? 480 : 260;
+  const porDestapar = fichas.filter((_, i) => !ganadas.includes(i));
   vitrina.hidden = false;
   const inicio = fichas.length * 45 + 900;
-  fichas.forEach((f, i) => luego(() => { f.classList.add("vista"); alDestapar(); }, inicio + i * 480));
-  luego(() => (activar.disabled = false), inicio + fichas.length * 480 + 500);
+  porDestapar.forEach((f, i) => luego(() => { f.classList.add("vista"); alDestapar(); }, inicio + i * ritmo));
+  luego(() => (activar.disabled = false), inicio + porDestapar.length * ritmo + 500);
 }
 
 export const vitrinaLista = () => !activar.disabled;
