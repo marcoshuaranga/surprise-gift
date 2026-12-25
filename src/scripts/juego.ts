@@ -8,6 +8,7 @@ import { mostrarHistoria, ocultarHistoria, siguienteFrase } from "./historia";
 import { destaparTodo, mostrarVitrina, ocultarVitrina, recogerVitrina, vitrinaLista } from "./vitrina";
 import { escucharControl } from "./control";
 import { correrCortina, type Tipo } from "./cortina";
+import { ponerMusica, type Escena } from "./musica";
 import { fuegos, limpiarFuegos } from "./fuegos";
 import { rafaga } from "./nieve";
 import { alternarSilencio, barrido, cascabeles, fanfarria, iniciarAudio, latido, redoble, tic } from "./sonido";
@@ -20,10 +21,26 @@ let finalListo = false;
 /** Con un solo premio no hay secuencia especial. */
 const esUltima = () => ganadores.length > 1 && ronda === ganadores.length - 1;
 
+/** Cada momento tiene su música; "entrando" conserva la anterior. */
+function sonarSegun(momento: Estado) {
+  if (momento === "entrando") return;
+  if (momento === "revelando") return ponerMusica(null);
+  const escenas: Record<string, Escena> = {
+    historia: "misterio",
+    vitrina: "sala",
+    espera: esUltima() ? "ultimo" : "sala",
+    girando: esUltima() ? "ultimo" : "giro",
+    premio: "fiesta",
+    final: "villancico",
+  };
+  ponerMusica(escenas[momento]!, momento === "final" ? 1900 : 0);
+}
+
 function pasarA(nuevo: Estado) {
   estado = document.body.dataset.estado = nuevo;
   document.body.classList.toggle("ultima", esUltima() && nuevo !== "final");
   permitirGiro(nuevo === "espera");
+  sonarSegun(nuevo);
   // Muchas TV solo envían OK si hay algo enfocado.
   const foco = { historia: "historia", vitrina: "activar", espera: "girar", premio: "seguir", final: "reiniciar" }[nuevo as string];
   if (foco) document.getElementById(foco)?.focus({ preventScroll: true });
@@ -84,11 +101,10 @@ async function girar() {
   const indice = ganadores[ronda]! - 1;
   const ultima = esUltima();
   if (ultima) {
-    const latir = setInterval(latido, 1100);
     // El telón cae a mitad del amago: la carta ganadora no se ve hasta el premio.
     let caida = Promise.resolve();
     await girarHasta(indice, () => {
-      clearInterval(latir);
+      ponerMusica(null);
       redoble();
       caida = telon();
     });

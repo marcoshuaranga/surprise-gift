@@ -24,6 +24,9 @@ export function iniciarAudio() {
   }
 }
 
+/** Salida común para la música; undefined mientras no se pueda sonar. */
+export const mezcla = () => (audio?.state === "running" ? { ctx: audio, entrada } : undefined);
+
 function nota(
   frecuencia: number, cuando: number, dura: number,
   tipo: OscillatorType, volumen: number, hasta = frecuencia,
