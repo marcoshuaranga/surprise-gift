@@ -1,8 +1,11 @@
 # Ruleta de regalos
 
-Página estática (HTML, CSS y JavaScript, sin dependencias) para proyectar una ruleta con resultado predefinido.
+Ruleta de productos con resultado predefinido, hecha con Astro. Requisitos y arquitectura en [docs/PRD.md](docs/PRD.md).
 
-1. Sube las fotos a `imagenes/`.
-2. Edita `productos.js`: títulos, rutas de las fotos y `ganadores` (en orden de salida).
+1. Pon las fotos en `src/assets/productos/`.
+2. Edita `src/data/productos.ts`: títulos, fotos y `ganadores` (en orden de salida).
+3. Haz push a `main`; GitHub Pages se actualiza solo.
 
 Teclas: **Espacio** girar / continuar · **F** pantalla completa · **M** silenciar · **R** reiniciar
+
+Desarrollo: `npm install`, `npm run dev`, `npm run check`, `npm run build`

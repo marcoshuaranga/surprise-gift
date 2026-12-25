@@ -1,0 +1,29 @@
+---
+import "@fontsource/shrikhand/latin-400.css";
+import "@fontsource-variable/outfit";
+import "../styles/global.css";
+import { titulo } from "../data/productos";
+import Encabezado from "../components/Encabezado.astro";
+import Rueda from "../components/Rueda.astro";
+import Premio from "../components/Premio.astro";
+import Final from "../components/Final.astro";
+import Confeti from "../components/Confeti.astro";
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23ffc233'/><path d='M16 16V1a15 15 0 0 1 13 8zM16 16v15a15 15 0 0 1-13-8z' fill='%23e8364f'/></svg>" />
+    <title>{titulo}</title>
+  </head>
+  <body>
+    <Encabezado />
+    <Rueda />
+    <Premio />
+    <Final />
+    <Confeti />
+    <script>import "../scripts/juego";</script>
+  </body>
+</html>

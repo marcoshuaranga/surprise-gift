@@ -1,0 +1,18 @@
+---
+import { Image } from "astro:assets";
+import type { Producto } from "../data/productos";
+import { fotoDe } from "../lib/validar";
+interface Props { producto: Producto }
+const { producto } = Astro.props;
+const foto = fotoDe(producto.imagen);
+---
+<div class="foto">
+  {foto
+    ? <Image src={foto} alt={producto.titulo} width={Math.min(800, foto.width)} loading="eager" />
+    : <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#e8364f" d="M12 46h76v46a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z"/><path fill="#b81f3a" d="M6 30h88v18H6z"/><path fill="#ffc233" d="M43 30h14v66H43z"/><path fill="none" stroke="#ffc233" stroke-width="7" d="M50 29C34 29 22 22 27 12s21 2 23 17c2-15 18-27 23-17s-7 17-23 17z"/></svg>}
+</div>
+<style>
+  .foto{flex:1;min-height:0;width:100%;background:#fff;border-radius:calc(var(--w)*.055);display:grid;place-items:center;overflow:hidden}
+  img{width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}
+  svg{width:58%;max-height:80%}
+</style>

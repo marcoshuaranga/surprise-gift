@@ -1,0 +1,20 @@
+:root{
+  --noche:#17040d; --vino:#5b0d2b; --rojo:#e8364f; --oro:#ffc233; --crema:#fff4dc; --tinta:#2a0716;
+  --titular:Shrikhand,Georgia,serif; --texto:"Outfit Variable",system-ui,sans-serif;
+  --w:min(33vh,50vw);   /* ancho de carta en la rueda; Premio y Final lo redefinen */
+  --arriba:21vh;        /* borde superior de la carta central */
+}
+@media(max-aspect-ratio:1/1){:root{--arriba:27vh}}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden}
+body{background:radial-gradient(ellipse 75% 85% at 50% 38%,var(--vino),var(--noche) 78%);color:var(--crema);font-family:var(--texto)}
+body.quieto{cursor:none}
+h1,h2{font-family:var(--titular);font-weight:400;line-height:1.1;text-wrap:balance}
+button{font:700 2.6vh var(--texto);color:var(--tinta);background:var(--oro);border:0;border-radius:99vh;padding:1.6vh 4.5vh;cursor:pointer;transition:transform .15s,opacity .3s}
+button:hover{transform:scale(1.05)}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:.5vh solid #fff;outline-offset:.5vh}
+@keyframes aparecer{from{opacity:0}}
+@keyframes caer{from{opacity:0;transform:translateY(-6vh) scale(.5)}}
+@keyframes rotar{to{transform:rotate(1turn)}}

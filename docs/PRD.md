@@ -1,0 +1,48 @@
+# PRD: Ruleta de regalos
+
+## Objetivo
+Sorprender a una persona proyectando en la pared una ruleta de productos que parece un sorteo, pero se detiene en productos elegidos de antemano.
+
+## Usuarios
+- **Quien presenta:** configura productos y ganadores, y maneja la ruleta con teclado, clic o control remoto.
+- **Quien recibe:** solo mira la proyección. Nada en pantalla debe revelar que el resultado está definido.
+
+## Requisitos funcionales
+1. Mostrar de 10 a 15 productos (admite otras cantidades) como cartas con título e imagen.
+2. Definir en un solo archivo los productos y los ganadores, en orden de salida.
+3. Hacer un giro por ganador: 3 ganadores, 3 giros.
+4. Detenerse siempre en el ganador que toca, con frenado gradual y suspenso.
+5. Revelar cada premio con destello, confeti, sonido y la carta en grande.
+6. Mostrar al final todos los premios juntos, y solo esos.
+7. Poder reiniciar para ensayar.
+
+## Requisitos no funcionales
+- Sitio estático en Astro, público en GitHub Pages; cada push a `main` publica.
+- Legible en proyector 16:9: fondo oscuro, texto grande, alto contraste. Utilizable en móvil.
+- Tras cargar, no depende de servicios externos.
+- Un ganador inválido o una foto inexistente detiene la publicación; la versión anterior sigue en línea.
+
+## Fuera de alcance
+Sorteo aleatorio, cuentas, panel de administración y base de datos.
+
+## Riesgo aceptado
+El repositorio y el sitio son públicos: quien tenga el enlace puede ver los productos y encontrar los ganadores en el código. Se pide a los buscadores no indexar el sitio.
+
+## Arquitectura y reparto
+Desarrollo directo sobre `main`. Cada módulo tiene un único responsable; nadie edita archivos ajenos.
+
+| Responsable | Archivos | Contrato exportado |
+|---|---|---|
+| Integración | `pages/`, `data/`, `lib/`, `styles/`, `Carta.astro`, `Foto.astro`, `scripts/juego.ts`, CI | Máquina de estados: espera → girando → revelando → premio → final |
+| A: Rueda | `components/Rueda.astro`, `scripts/rueda.ts` | `girarHasta(indice): Promise<void>`, `marcarGanada(indice)`, `limpiarGanadas()`, `permitirGiro(si: boolean)`, `alPasarCarta(cb: () => void)`; botón `#girar` |
+| B: Premios | `components/{Encabezado,Premio,Final}.astro`, `scripts/{bandeja,premio,final}.ts` | `llenarHueco(ronda)`, `limpiarBandeja()`, `mostrarPremio(ronda)`, `ocultarPremio()`, `mostrarFinal()`, `ocultarFinal()`; botones `#seguir` y `#reiniciar` |
+| C: Efectos | `components/Confeti.astro`, `scripts/{confeti,sonido}.ts` | `explosion()`, `limpiarConfeti()`, `iniciarAudio()`, `tic()`, `fanfarria()`, `alternarSilencio()` |
+
+`indice` y `ronda` empiezan en 0.
+
+## Plan
+1. Base en Astro, contratos y flujo de publicación.
+2. Módulos A, B y C en paralelo.
+3. Integración y pruebas del recorrido completo.
+4. Publicar el prototipo y compartir el enlace.
+5. Cargar fotos, títulos y ganadores reales; ensayar en el proyector.

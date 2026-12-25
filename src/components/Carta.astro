@@ -1,0 +1,19 @@
+---
+import { productos } from "../data/productos";
+import Foto from "./Foto.astro";
+/** indice: posición en `productos` empezando en 0. Tamaño: se hereda de --w (ancho). */
+interface Props { indice: number }
+const { indice } = Astro.props;
+const producto = productos[indice]!;
+const colores = [["#e8364f","#fff"],["#ffc233","#2a0716"],["#0f8b8d","#fff"],["#ff7a3d","#2a0716"],["#7a3fd1","#fff"],["#ff9ebb","#2a0716"],["#2563d9","#fff"]];
+const [fondo, tinta] = colores[indice % colores.length]!;
+---
+<div class="carta" style={`--c:${fondo};--t:${tinta}`}>
+  <Foto producto={producto} />
+  <b class:list={{ largo: producto.titulo.length > 26 }}>{producto.titulo}</b>
+</div>
+<style>
+  .carta{width:var(--w);height:calc(var(--w)*1.32);border-radius:calc(var(--w)*.09);background:var(--c);color:var(--t);padding:calc(var(--w)*.055);display:flex;flex-direction:column;box-shadow:0 1vh 3vh #0007}
+  b{height:28%;display:grid;place-items:center;text-align:center;font-weight:700;font-size:calc(var(--w)*.105);line-height:1.1;text-wrap:balance;overflow-wrap:anywhere;padding-top:calc(var(--w)*.03)}
+  .largo{font-size:calc(var(--w)*.078)}
+</style>
