@@ -1,3 +1,4 @@
+import { estallido } from "./sonido";
 
 interface Chispa { x: number; y: number; vx: number; vy: number; vida: number; dura: number; color: string }
 interface Cohete { x: number; desde: number; hasta: number; t: number }
@@ -57,6 +58,7 @@ function reventar(x: number, y: number) {
     const fuerza = H * (corazon ? 0.42 : 0.5);
     chispas.push({ x, y, vx: vx * fuerza, vy: vy * fuerza, vida: 0, dura: 1.3 + Math.random() * 0.5, color: corazon ? "#ff4d64" : i % 3 ? color : otro });
   }
+  estallido();
 }
 
 function cuadro(ahora: number) {

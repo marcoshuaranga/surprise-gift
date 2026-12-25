@@ -7,11 +7,11 @@ import { explosion, limpiarConfeti } from "./confeti";
 import { mostrarHistoria, ocultarHistoria, siguienteFrase } from "./historia";
 import { destaparTodo, mostrarVitrina, ocultarVitrina, recogerVitrina, vitrinaLista } from "./vitrina";
 import { escucharControl } from "./control";
-import { correrCortina } from "./cortina";
+import { correrCortina, type Tipo } from "./cortina";
 import { COMPAS, fanfarria, ponerMusica, redoble, type Escena } from "./musica";
 import { fuegos, limpiarFuegos } from "./fuegos";
 import { rafaga } from "./nieve";
-import { alternarSilencio, iniciarAudio } from "./sonido";
+import { alternarSilencio, cascabeles, iniciarAudio } from "./sonido";
 
 type Estado = "historia" | "vitrina" | "entrando" | "espera" | "girando" | "revelando" | "premio" | "final";
 let ronda = 0;
@@ -48,6 +48,11 @@ function pasarA(nuevo: Estado) {
   if (foco) document.getElementById(foco)?.focus({ preventScroll: true });
 }
 
+function transicion(tipo: Tipo, alCubrir: () => void) {
+  cascabeles();
+  return correrCortina(tipo, alCubrir);
+}
+
 async function avanzarHistoria() {
   if (estado !== "historia") return;
   iniciarAudio();
@@ -60,7 +65,7 @@ async function avanzarHistoria() {
     ocultarHistoria();
     return entrarRuleta(1300);
   }
-  await correrCortina("trineo", () => {
+  await transicion("trineo", () => {
     mostrarVitrina(ronda, ganadores.slice(0, ronda).map((g) => g - 1));
     ocultarHistoria();
   });
@@ -81,7 +86,7 @@ async function activarRuleta() {
   if (!vitrinaLista()) return destaparTodo();
   pasarA("entrando");
   await recogerVitrina();
-  await correrCortina("baston", () => {
+  await transicion("baston", () => {
     ocultarVitrina();
     document.body.classList.add("entra");
   });
@@ -119,7 +124,7 @@ async function seguir() {
   if (estado !== "premio") return;
   pasarA("entrando");
   const quedan = ronda + 1 < ganadores.length;
-  await correrCortina(quedan ? "copos" : "baston", () => {
+  await transicion(quedan ? "copos" : "baston", () => {
     ocultarPremio();
     limpiarConfeti();
     limpiarFuegos();

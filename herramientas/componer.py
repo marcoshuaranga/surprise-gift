@@ -3,7 +3,7 @@
 Requiere: apt install fluidsynth fluid-soundfont-gm ffmpeg; pip install mido numpy
 Uso: python3 herramientas/componer.py   (escribe src/assets/musica/*.mp3)
 
-Una sola melodía (TEMA) recorre todo el viaje: empieza como música de fantasía y se vuelve
+Una sola melodía (TEMA) recorre todo el viaje: empieza como un villancico y se vuelve
 ritmo de concurso, con silbato y tambores, al llegar a la ruleta. Todas las partes se graban
 juntas y luego se cortan, para conservar el equilibrio de volumen entre ellas.
 """
@@ -127,20 +127,21 @@ def ocho_golpes(m, c):
     m.g(c, CORCHEAS, PALMA, .45)
 
 # --- Partes: cada función escribe el compás k de su bucle en el compás c ---
-# Inicio: el mismo arranque y ritmo del TEMA, en menor y con notas cromáticas que le dan el aire de hechizo.
-P_MAGIA = [(33, [57, 60, 64]), (29, [57, 60, 65]), (38, [57, 62, 65]), (28, [56, 59, 64]), (33, [57, 60, 64]), (34, [58, 62, 65]), (28, [56, 62, 64]), (33, [57, 60, 64])]
-MAGIA = [((0, 69, 3), (3, 72, 3), (6, 76, 6), (12, 75, 2), (14, 76, 2)), ((0, 77, 6), (6, 76, 2), (8, 72, 8)),
-         ((0, 74, 3), (3, 77, 3), (6, 81, 6), (12, 80, 2), (14, 81, 2)), ((0, 80, 6), (6, 76, 2), (8, 71, 8)),
-         ((0, 69, 3), (3, 72, 3), (6, 76, 6), (12, 75, 2), (14, 76, 2)), ((0, 77, 4), (4, 74, 4), (8, 70, 4), (12, 74, 4)),
-         ((0, 76, 3), (3, 80, 3), (6, 83, 6), (12, 81, 2), (14, 80, 2)), ((0, 81, 10),)]
+# Inicio: el mismo ritmo del TEMA, en do mayor, con aire de Navidad.
+P_NAVIDAD = [(36, [60, 64, 67]), (33, [60, 64, 69]), (29, [60, 65, 69]), (31, [59, 62, 67]), (36, [60, 64, 67]), (29, [60, 65, 69]), (31, [59, 62, 67]), (36, [60, 64, 67])]
+NAVIDAD = [((0, 76, 3), (3, 79, 3), (6, 84, 6), (12, 83, 2), (14, 84, 2)), ((0, 81, 6), (6, 79, 2), (8, 76, 8)),
+           ((0, 77, 3), (3, 81, 3), (6, 84, 6), (12, 81, 2), (14, 77, 2)), ((0, 79, 6), (6, 77, 2), (8, 74, 8)),
+           ((0, 76, 3), (3, 79, 3), (6, 84, 6), (12, 83, 2), (14, 84, 2)), ((0, 81, 4), (4, 84, 4), (8, 81, 2), (10, 79, 2), (12, 77, 4)),
+           ((0, 79, 3), (3, 77, 3), (6, 74, 6), (12, 76, 2), (14, 74, 2)), ((0, 72, 10),)]
+CASCABEL = 83
 def intro(m, c, k):
-    """Frases: piano y celesta; en la segunda mitad asoma, muy leve, el bombo del concurso."""
-    b, a = P_MAGIA[k]
-    for q, n in zip(CORCHEAS, (b + 12, a[0], a[1], a[2], a[0] + 12, a[2], a[1], a[2])): m.n("piano", c, q, n, 4 if q else 14, 74 if q == 0 else 58)
-    for q, n, d in MAGIA[k]:
-        m.n("celesta", c, q, n + 12, d, 96)
-        if k >= 4: m.n("piano", c, q, n, d, 76)
-    if k >= 4: m.n("cuerdas", c, 0, [b + 24, a[2]], 16, 46); m.g(c, (0, 5, 8, 13), BOMBO, .10)
+    """Frases: villancico propio de piano y campanitas, con cascabeles de trineo."""
+    b, a = P_NAVIDAD[k]
+    m.n("piano", c, 0, [b, b + 12], 7, 70); m.n("piano", c, 8, b + 19 if k % 2 else b + 12, 6, 62)
+    for q in (4, 12): m.n("piano", c, q, a, 3, 58)
+    for q, n, d in NAVIDAD[k]: m.n("piano", c, q, n, d, 88); m.n("glock", c, q, n, d, 62)
+    m.d(c, (0, 4, 8, 12), CASCABEL, 58); m.d(c, (2, 6, 10, 14), CASCABEL, 38)
+    m.n("cuerdas", c, 0, a, 16, 42)
 def sala(m, c, k):
     """Productos: el piano toma el tema y el ritmo del concurso ya se insinúa."""
     b, a = P[k]; s = k // 2
@@ -148,6 +149,7 @@ def sala(m, c, k):
     for q in (0, 3, 6, 8, 11, 14): m.n("piano", c, q, [b + 12] if q in (0, 8) else a, 2, 74)
     for q in (0, 5, 8, 13): m.n("pizz", c, q, b + 12, 1.5, 96)
     ritmo(m, c, .26 + .05 * s, .12 + .05 * s, 0, .16, .35)
+    m.d(c, (0, 4, 8, 12), CASCABEL, 50)
 def concurso(m, c, k):
     """Ruleta lista para girar: aparecen el silbato y los tambores."""
     ritmo(m, c, .6, .5, .3, .3, .6); bajo(m, c, k, 78); tema(m, c, k, ("xil",), 84, 12, 1.3); colchon(m, c, k, 40, ("cuerdas",))
@@ -182,7 +184,7 @@ def redoble(m, c):
 BUCLES = [(intro, 8), (sala, 8), (concurso, 4), (giro, 8), (fiesta, 4), (ultimo, 4), (final, 8)]
 TOQUES = [(fanfarria, 16 * PASO + .5), (redoble, 22 * PASO)]
 
-REALCE = {"intro": 1.9, "fanfarria": 1.3, "redoble": 1.35}  # partes con pocos sonidos, que quedan bajas
+REALCE = {"intro": 2.4, "fanfarria": 1.3, "redoble": 1.35}  # partes con pocos sonidos, que quedan bajas
 
 def exportar(nombre, x):
     x = np.clip(x * REALCE.get(nombre, 1), -.97, .97)

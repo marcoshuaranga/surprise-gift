@@ -5,7 +5,10 @@ import { mezcla } from "./sonido";
 const BUCLES = { intro: 8, sala: 8, concurso: 4, giro: 8, fiesta: 4, ultimo: 4, final: 8 };
 export const COMPAS = (60 / 91.5) * 4; // segundos
 const MARGEN = 0.25; // música repetida a cada lado, para que el empalme no se note
-const VOLUMEN = 0.6;
+/** Acompañamiento: sube con el viaje, pero nunca acapara. */
+const VOLUMEN: Record<Pista, number> = {
+  intro: 0.6, sala: 0.5, concurso: 0.42, giro: 0.36, ultimo: 0.42, fiesta: 0.26, final: 0.28, fanfarria: 0.36, redoble: 0.6,
+};
 
 export type Escena = keyof typeof BUCLES;
 type Pista = Escena | "fanfarria" | "redoble";
@@ -21,7 +24,7 @@ async function cargar(ruta: string, url: string) {
 }
 for (const [ruta, url] of Object.entries(urls)) cargar(ruta, url).catch(() => cargar(ruta, url).catch(() => {}));
 
-/** Lo único que suena: una pista a la vez, para que la música solo acompañe. */
+/** Una sola pista a la vez. */
 let sonando: { pista: Pista; fuente: AudioBufferSourceNode; volumen: GainNode; inicio: number } | undefined;
 let deseada: Escena | null = null;
 let demora: number;
@@ -45,7 +48,7 @@ function sonar(pista: Pista | null) {
   if (!pista || !buffer) return;
   const fuente = new AudioBufferSourceNode(ctx, { buffer, loop: bucle > 0, loopStart: MARGEN, loopEnd: MARGEN + bucle * COMPAS });
   const volumen = new GainNode(ctx, { gain: 0 });
-  volumen.gain.setTargetAtTime(VOLUMEN, cuando, pista === "intro" ? 0.4 : fase ? 0.06 : 0.004);
+  volumen.gain.setTargetAtTime(VOLUMEN[pista], cuando, pista === "intro" ? 0.4 : fase ? 0.06 : 0.004);
   fuente.connect(volumen).connect(entrada);
   fuente.start(cuando, bucle ? MARGEN + fase : 0);
   sonando = { pista, fuente, volumen, inicio: cuando - fase };

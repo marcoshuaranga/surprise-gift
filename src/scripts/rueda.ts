@@ -1,3 +1,4 @@
+import { tic } from "./sonido";
 const $ = (id: string) => document.getElementById(id)!;
 const rueda = $("rueda");
 const puntero = $("puntero");
@@ -24,7 +25,10 @@ function pintar() {
   ranuras[centro]?.classList.remove("centro");
   centro = nuevo;
   ranuras[centro]?.classList.add("centro");
-  if (girando) golpe = 1;
+  if (girando) {
+    golpe = 1;
+    tic();
+  }
 }
 
 function animar(ms: number, desde: number, hasta: number, curva: (t: number) => number) {
