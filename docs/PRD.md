@@ -8,6 +8,7 @@ Sorprender a una persona proyectando en la pared una ruleta de productos que par
 - **Quien recibe:** solo mira la proyección. Nada en pantalla debe revelar que el resultado está definido.
 
 ## Requisitos funcionales
+0. Presentar la sorpresa como una historia: portada, frases que avanza quien presenta y vitrina donde todos los productos se destapan uno a uno. Recién entonces se activa la ruleta.
 1. Mostrar de 10 a 15 productos (admite otras cantidades) como cartas con título e imagen.
 2. Definir en un solo archivo los productos y los ganadores, en orden de salida.
 3. Hacer un giro por ganador: 3 ganadores, 3 giros.
@@ -33,7 +34,7 @@ Desarrollo directo sobre `main`. Cada módulo tiene un único responsable; nadie
 
 | Responsable | Archivos | Contrato exportado |
 |---|---|---|
-| Integración | `pages/`, `data/`, `lib/`, `styles/`, `Carta.astro`, `Foto.astro`, `scripts/juego.ts`, CI | Máquina de estados: espera → girando → revelando → premio → final |
+| Integración | `pages/`, `data/`, `lib/`, `styles/`, `Carta.astro`, `Foto.astro`, `Historia.astro`, `Vitrina.astro`, `scripts/{juego,historia,vitrina}.ts`, CI | Máquina de estados: historia → vitrina → entrando → espera → girando → revelando → premio → final |
 | A: Rueda | `components/Rueda.astro`, `scripts/rueda.ts` | `girarHasta(indice): Promise<void>`, `marcarGanada(indice)`, `limpiarGanadas()`, `permitirGiro(si: boolean)`, `alPasarCarta(cb: () => void)`; botón `#girar` |
 | B: Premios | `components/{Encabezado,Premio,Final}.astro`, `scripts/{bandeja,premio,final}.ts` | `llenarHueco(ronda)`, `limpiarBandeja()`, `mostrarPremio(ronda)`, `ocultarPremio()`, `mostrarFinal()`, `ocultarFinal()`; botones `#seguir` y `#reiniciar` |
 | C: Efectos | `components/Confeti.astro`, `scripts/{confeti,sonido}.ts` | `explosion()`, `limpiarConfeti()`, `iniciarAudio()`, `tic()`, `fanfarria()`, `alternarSilencio()` |

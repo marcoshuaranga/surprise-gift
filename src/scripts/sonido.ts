@@ -47,6 +47,18 @@ export function tic() {
   nota(1100, 0, 0.045, "square", 0.12);
 }
 
+/** Latido grave para la presentación. */
+export function latido() {
+  nota(75, 0, 0.22, "sine", 0.9, 45);
+  nota(65, 0.28, 0.3, "sine", 0.7, 38);
+}
+
+/** Barrido ascendente al aparecer la ruleta. */
+export function barrido() {
+  nota(120, 0, 0.85, "sawtooth", 0.12, 900);
+  nota(160, 0.85, 0.9, "sine", 0.8, 35);
+}
+
 export function fanfarria() {
   nota(160, 0, 0.9, "sine", 0.8, 35); // golpe grave
   [523, 659, 784].forEach((f, i) => nota(f, 0.1 + i * 0.12, 0.22, "sawtooth", 0.09));

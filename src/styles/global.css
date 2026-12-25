@@ -15,6 +15,9 @@ button{font:700 2.6vh var(--texto);color:var(--tinta);background:var(--oro);bord
 button:hover{transform:scale(1.05)}
 button:active{transform:scale(.97)}
 button:focus-visible{outline:.5vh solid #fff;outline-offset:.5vh}
+body[data-estado=historia] #escena,body[data-estado=vitrina] #escena{visibility:hidden}
+body.entra #escena{animation:subir 1.3s cubic-bezier(.2,1.2,.4,1)}
+@keyframes subir{from{transform:translateY(100vh) rotate(-25deg)}}
 @keyframes aparecer{from{opacity:0}}
 @keyframes caer{from{opacity:0;transform:translateY(-6vh) scale(.5)}}
 @keyframes rotar{to{transform:rotate(1turn)}}

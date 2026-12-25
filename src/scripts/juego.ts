@@ -4,9 +4,11 @@ import { limpiarBandeja, llenarHueco } from "./bandeja";
 import { mostrarPremio, ocultarPremio } from "./premio";
 import { mostrarFinal, ocultarFinal } from "./final";
 import { explosion, limpiarConfeti } from "./confeti";
-import { alternarSilencio, fanfarria, iniciarAudio, tic } from "./sonido";
+import { mostrarPortada, ocultarHistoria, siguienteFrase } from "./historia";
+import { destaparTodo, mostrarVitrina, ocultarVitrina, recogerVitrina, vitrinaLista } from "./vitrina";
+import { alternarSilencio, barrido, fanfarria, iniciarAudio, latido, tic } from "./sonido";
 
-type Estado = "espera" | "girando" | "revelando" | "premio" | "final";
+type Estado = "historia" | "vitrina" | "entrando" | "espera" | "girando" | "revelando" | "premio" | "final";
 let ronda = 0;
 let estado: Estado;
 let pidioPantalla = false;
@@ -21,15 +23,38 @@ function pasarA(nuevo: Estado) {
   permitirGiro(nuevo === "espera");
 }
 
+function avanzarHistoria() {
+  if (estado !== "historia") return;
+  iniciarAudio();
+  if (!pidioPantalla) {
+    // En TV no hay tecla F: la primera pulsación intenta pasar a pantalla completa.
+    pidioPantalla = true;
+    pantallaCompleta();
+  }
+  if (siguienteFrase()) return latido();
+  pasarA("vitrina");
+  mostrarVitrina(tic);
+  ocultarHistoria();
+}
+
+async function activarRuleta() {
+  if (estado !== "vitrina") return;
+  if (!vitrinaLista()) return destaparTodo();
+  pasarA("entrando");
+  barrido();
+  await recogerVitrina();
+  ocultarVitrina();
+  document.body.classList.add("entra");
+  setTimeout(() => {
+    document.body.classList.remove("entra");
+    pasarA("espera");
+  }, 1300);
+}
+
 async function girar() {
   if (estado !== "espera") return;
   pasarA("girando");
   iniciarAudio();
-  if (!pidioPantalla) {
-    // En TV no hay tecla F: el primer giro intenta pasar a pantalla completa.
-    pidioPantalla = true;
-    pantallaCompleta();
-  }
   const indice = ganadores[ronda]! - 1;
   await girarHasta(indice);
   marcarGanada(indice);
@@ -55,17 +80,24 @@ function seguir() {
 }
 
 function reiniciar() {
-  if (estado === "girando" || estado === "revelando") return;
+  if (estado === "entrando" || estado === "girando" || estado === "revelando") return;
   ocultarPremio();
   ocultarFinal();
   limpiarGanadas();
   limpiarBandeja();
   limpiarConfeti();
+  ocultarVitrina();
   ronda = 0;
-  pasarA("espera");
+  mostrarPortada();
+  pasarA("historia");
 }
 
 alPasarCarta(tic);
+document.getElementById("historia")!.onclick = avanzarHistoria;
+// Tocar en cualquier parte destapa lo que falte; activar requiere el botón.
+document.getElementById("vitrina")!.onclick = (e) => {
+  if (e.target === boton("activar") || !vitrinaLista()) activarRuleta();
+};
 boton("girar").onclick = girar;
 boton("seguir").onclick = seguir;
 boton("reiniciar").onclick = reiniciar;
@@ -77,7 +109,9 @@ addEventListener("keydown", (e) => {
   if ([" ", "enter", "pagedown"].includes(tecla)) {
     if (estado === "final" && document.activeElement === boton("reiniciar")) return;
     e.preventDefault();
-    if (estado === "premio") seguir();
+    if (estado === "historia") avanzarHistoria();
+    else if (estado === "vitrina") activarRuleta();
+    else if (estado === "premio") seguir();
     else girar();
   } else if (tecla === "f") {
     if (document.fullscreenElement) document.exitFullscreen();
@@ -93,4 +127,4 @@ addEventListener("mousemove", () => {
   reloj = window.setTimeout(() => document.body.classList.add("quieto"), 2500);
 });
 
-pasarA("espera");
+pasarA("historia");

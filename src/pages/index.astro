@@ -3,6 +3,8 @@ import "@fontsource/shrikhand/latin-400.css";
 import "@fontsource-variable/outfit";
 import "../styles/global.css";
 import { titulo } from "../data/productos";
+import Historia from "../components/Historia.astro";
+import Vitrina from "../components/Vitrina.astro";
 import Encabezado from "../components/Encabezado.astro";
 import Rueda from "../components/Rueda.astro";
 import Premio from "../components/Premio.astro";
@@ -19,6 +21,8 @@ import Confeti from "../components/Confeti.astro";
     <title>{titulo}</title>
   </head>
   <body>
+    <Historia />
+    <Vitrina />
     <Encabezado />
     <Rueda />
     <Premio />

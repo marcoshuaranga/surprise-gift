@@ -1,0 +1,49 @@
+---
+import { productos, tituloVitrina } from "../data/productos";
+import { completar } from "../lib/validar";
+import Carta from "./Carta.astro";
+
+const n = productos.length;
+// Columnas que dan las cartas más grandes según la forma de la pantalla (ancho/alto).
+function mejor(forma: number) {
+  let columnas = 1, w = 0;
+  for (let c = 1; c <= n; c++) {
+    const ancho = Math.min((forma * 92) / c, 70 / Math.ceil(n / c) / 1.32);
+    if (ancho > w) [w, columnas] = [ancho, c];
+  }
+  return { c: columnas, f: Math.ceil(n / columnas) };
+}
+const h = mejor(16 / 9), v = mejor(9 / 18);
+---
+<section id="vitrina" hidden>
+  <h2>{completar(tituloVitrina)}</h2>
+  <div id="fichas" style={`--ch:${h.c};--fh:${h.f};--cv:${v.c};--fv:${v.f}`}>
+    {productos.map((_, i) => (
+      <div class="ficha">
+        <div class="giro">
+          <Carta indice={i} />
+          <div class="dorso" aria-hidden="true">?</div>
+        </div>
+      </div>
+    ))}
+  </div>
+  <button id="activar" type="button">Activar la ruleta</button>
+</section>
+<style>
+  #vitrina{position:absolute;inset:0;z-index:5;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:2.5vh 2vw 3vh;background:radial-gradient(ellipse 75% 85% at 50% 38%,var(--vino),var(--noche) 78%)}
+  h2{font-size:min(7.5vh,7vw);color:var(--oro);text-align:center;animation:caer .8s both}
+  #fichas{--c:var(--ch);--f:var(--fh);--w:min(calc(92vw/var(--c) - 1.6vh),calc((70vh/var(--f) - 1.8vh)/1.32));display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:1.6vh;width:calc((var(--w) + 1.7vh)*var(--c))}
+  .ficha{perspective:120vh;animation:repartir .5s calc(var(--orden,0)*45ms) cubic-bezier(.2,.9,.3,1) both}
+  .giro{position:relative;transform-style:preserve-3d;transform:rotateY(180deg);transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+  .vista .giro{transform:none}
+  .giro :global(.carta),.dorso{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+  .giro :global(.carta){box-shadow:none}
+  .dorso{position:absolute;inset:0;transform:rotateY(180deg);display:grid;place-items:center;border-radius:calc(var(--w)*.09);border:calc(var(--w)*.04) solid var(--oro);background:repeating-linear-gradient(45deg,#8f1538 0 1.4vh,#a51a42 0 2.8vh);color:var(--oro);font:400 calc(var(--w)*.6) var(--titular)}
+  #activar{white-space:nowrap;font:400 min(4.2vh,6.5vw) var(--titular);padding:1.1vh 5vh 1.5vh;box-shadow:0 .8vh 0 #b36b00}
+  #activar:disabled{opacity:0;pointer-events:none}
+  .sale #activar,.sale h2{opacity:0}
+  /* Las cartas se juntan en el centro antes de aparecer la ruleta. */
+  .sale .ficha{animation:none;transition:transform .8s cubic-bezier(.6,-.3,.8,.5);transform:translate(var(--dx),var(--dy)) rotate(1turn) scale(.15)}
+  @media(max-aspect-ratio:1/1){#fichas{--c:var(--cv);--f:var(--fv)}}
+  @keyframes repartir{from{opacity:0;transform:translateY(60vh) rotate(25deg)}}
+</style>

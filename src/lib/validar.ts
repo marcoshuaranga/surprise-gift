@@ -6,6 +6,10 @@ if (!ganadores.length || malos.length) {
 }
 if (new Set(ganadores).size !== ganadores.length) throw new Error('productos.ts: hay un ganador repetido');
 
+/** Rellena {total} y {premios} en los textos. */
+export const completar = (texto: string) =>
+  texto.replaceAll("{total}", String(productos.length)).replaceAll("{premios}", String(ganadores.length));
+
 const archivos = import.meta.glob<{ default: ImageMetadata }>("../assets/productos/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}", { eager: true });
 
 /** Foto de un producto; detiene la publicación si el archivo no existe. */
