@@ -46,17 +46,29 @@ function animar(ms: number, desde: number, hasta: number, curva: (t: number) => 
   });
 }
 
-/** Gira en sentido horario y se detiene en productos[indice]. Resuelve tras la pausa con brillo. */
-export async function girarHasta(indice: number): Promise<void> {
+/**
+ * Gira en sentido horario y se detiene en productos[indice]. Resuelve tras la pausa con brillo.
+ * Con alSoltar (último giro), gira más tiempo, amaga con quedarse en la carta anterior
+ * y avisa cuando empieza a moverse de nuevo, antes de que se vea la ganadora.
+ */
+export async function girarHasta(indice: number, alSoltar?: () => void): Promise<void> {
   girando = true;
   const inicio = angulo - PASO * 0.5;
   const destino = angulo + 360 * 4 + mod(-indice * PASO - angulo, 360);
   // Se queda casi en el borde de la carta y luego se acomoda: más suspenso.
   const casi = destino + PASO * 0.4 * (Math.random() < 0.5 ? -1 : 1);
   await animar(600, angulo, inicio, suave);
-  await animar(9000, inicio, casi, frenado);
-  await pausa(350);
-  await animar(600, casi, destino, suave);
+  if (alSoltar) {
+    const amago = destino - PASO;
+    await animar(12500, inicio, amago, frenado);
+    await pausa(1700);
+    setTimeout(alSoltar, 500);
+    await animar(2400, amago, destino, suave);
+  } else {
+    await animar(9000, inicio, casi, frenado);
+    await pausa(350);
+    await animar(600, casi, destino, suave);
+  }
   angulo = mod(destino, 360);
   girando = false;
   const ganadora = ranuras[indice];
@@ -77,6 +89,7 @@ export function limpiarGanadas() {
 export function permitirGiro(si: boolean) {
   enEspera = si;
   boton.disabled = !si;
+  boton.textContent = document.body.classList.contains("ultima") ? "Último giro" : "Girar";
 }
 
 export function alPasarCarta(cb: () => void) {

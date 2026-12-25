@@ -53,6 +53,11 @@ export function latido() {
   nota(65, 0.28, 0.3, "sine", 0.7, 38);
 }
 
+/** Redoble que crece durante unos 3,4 s. */
+export function redoble() {
+  for (let t = 0; t < 3.4; t += 0.06) nota(150 + Math.random() * 30, t, 0.07, "triangle", 0.06 + t * 0.12, 90);
+}
+
 /** Barrido ascendente al aparecer la ruleta. */
 export function barrido() {
   nota(120, 0, 0.85, "sawtooth", 0.12, 900);

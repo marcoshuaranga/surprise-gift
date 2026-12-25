@@ -1,7 +1,8 @@
 ---
-import { ganadores } from "../data/productos";
+import { ganadores, telonFinal } from "../data/productos";
 import Carta from "./Carta.astro";
 ---
+<div id="telon" hidden><p>{telonFinal}</p></div>
 <section id="premio" aria-live="assertive" hidden>
   <div class="rayos"></div>
   <div class="onda"></div>
@@ -21,6 +22,9 @@ import Carta from "./Carta.astro";
   #seguir{animation:aparecer .5s 1.8s both}
   #premio>.rayos{position:absolute;left:50%;top:50%;width:250vmax;height:250vmax;margin:-125vmax;background:repeating-conic-gradient(#ffc2332e 0 9deg,transparent 0 18deg);mask:radial-gradient(circle,#000 8%,transparent 42%);animation:rotar 40s linear infinite}
   #premio>.onda{position:absolute;left:50%;top:50%;width:40vh;height:40vh;margin:-20vh;border-radius:50%;border:3vh solid var(--oro);animation:onda .9s ease-out both}
+  #telon{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:5vh 7vw;text-align:center;background:#060103;animation:aparecer .5s}
+  #telon p{font:400 min(12vh,10.5vw)/1.15 var(--titular);color:var(--oro);text-wrap:balance;max-width:16ch;animation:acercar 3.6s ease-in both}
+  @keyframes acercar{from{opacity:0;transform:scale(.7)}25%{opacity:1}to{transform:scale(1.12)}}
   #destello{position:absolute;inset:0;z-index:6;background:#fff6dc;opacity:0;pointer-events:none;animation:destello .7s ease-out}
   @keyframes estallar{from{transform:scale(.15) rotateY(-540deg)}}
   @keyframes onda{from{transform:scale(.3);opacity:1}to{transform:scale(6);opacity:0;border-width:.2vh}}

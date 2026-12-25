@@ -36,6 +36,10 @@ const k = 1.08 / (2 * Math.tan(Math.PI / total));
   .centro{filter:none}
   .parada :global(.carta){box-shadow:0 0 0 .9vh var(--oro),0 0 8vh 2vh #ffc233aa}
   .ganada :global(.foto){opacity:.35}
+  /* Último giro: solo un foco sobre la carta central. */
+  #escena::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1s;background:radial-gradient(circle calc(var(--w)*1.7) at 50% calc(var(--arriba) + var(--h)*.5),transparent 45%,#060103e8 100%)}
+  :global(body.ultima) #escena::after{opacity:1}
+  #girar{white-space:nowrap}
   #puntero{position:absolute;z-index:2;left:50%;top:calc(var(--arriba) - 4.2vh);width:7vh;height:7.6vh;margin-left:-3.5vh;background:var(--oro);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0}
   #girar{position:absolute;z-index:2;left:50%;bottom:6vh;transform:translateX(-50%);font:400 6vh var(--titular);padding:1.6vh 7vh 2vh;box-shadow:0 1.1vh 0 #b36b00,0 2vh 5vh #0008;animation:latir 1.6s ease-in-out infinite}
   #girar:disabled{opacity:0;pointer-events:none}

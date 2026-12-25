@@ -23,12 +23,14 @@ export const historia = [
 /** Antes de cada giro intermedio. */
 export const entrePremios = ["¿Pensaste que eso era todo, Chiquis?", "Tu hombre todavía no termina", "Quedan {quedan} premios"];
 /** Antes del último giro. */
-export const antesDelUltimo = ["Respira, Chiquis…", "Solo falta uno", "Cruza los dedos"];
+export const antesDelUltimo = ["Respira, Chiquis…", "Ya solo queda un regalo", "El último giro", "Cruza los dedos"];
+/** Telón antes de revelar el último premio. */
+export const telonFinal = "Y tu último regalo es…";
 
 export const titulosVitrina = { primero: "¿Cuáles te tocarán?", intermedio: "¿Cuál será el próximo?", ultimo: "¿Cuál será el último?" };
 
 /** Productos donde se detiene la ruleta, en orden de salida (el 1 es el primero de la lista). */
-export const ganadores: number[] = [4, 11, 7];
+export const ganadores: number[] = [16, 1, 8];
 
 export const productos: Producto[] = [
   { titulo: "Botella Germ x Coca-Cola", imagen: "botella-germ-coca-cola.jpg" },
@@ -44,8 +46,7 @@ export const productos: Producto[] = [
   { titulo: "Converse Chuck 70 negras", imagen: "converse-chuck-70.jpg" },
   { titulo: "AirPods Pro 3", imagen: "airpods-pro-3.jpg" },
   { titulo: "Calendario Bioderma", imagen: "calendario-bioderma.jpg" },
-  // Faltan las fotos de estos tres.
-  { titulo: "Portacosmético Andara" },
-  { titulo: "Tote Cayetana Crepier" },
-  { titulo: "Set x2 Lima Crepier" },
+  { titulo: "Portacosmético Andara", imagen: "portacosmetico-andara.jpg" },
+  { titulo: "Tote Cayetana Crepier", imagen: "tote-cayetana-crepier.jpg" },
+  { titulo: "Set x2 Lima Grande", imagen: "set-lima-crepier.jpg" },
 ];

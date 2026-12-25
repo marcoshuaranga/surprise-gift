@@ -1,12 +1,12 @@
 import { ganadores } from "../data/productos";
 import { alPasarCarta, girarHasta, limpiarGanadas, marcarGanada, permitirGiro } from "./rueda";
 import { limpiarBandeja, llenarHueco } from "./bandeja";
-import { mostrarPremio, ocultarPremio } from "./premio";
+import { mostrarPremio, ocultarPremio, telon } from "./premio";
 import { mostrarFinal, ocultarFinal } from "./final";
 import { explosion, limpiarConfeti } from "./confeti";
 import { mostrarHistoria, ocultarHistoria, siguienteFrase } from "./historia";
 import { destaparTodo, mostrarVitrina, ocultarVitrina, recogerVitrina, vitrinaLista } from "./vitrina";
-import { alternarSilencio, barrido, fanfarria, iniciarAudio, latido, tic } from "./sonido";
+import { alternarSilencio, barrido, fanfarria, iniciarAudio, latido, redoble, tic } from "./sonido";
 
 type Estado = "historia" | "vitrina" | "entrando" | "espera" | "girando" | "revelando" | "premio" | "final";
 let ronda = 0;
@@ -18,8 +18,12 @@ function pantallaCompleta() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.()?.catch(() => {});
 }
 
+/** Con un solo premio no hay secuencia especial. */
+const esUltima = () => ganadores.length > 1 && ronda === ganadores.length - 1;
+
 function pasarA(nuevo: Estado) {
   estado = document.body.dataset.estado = nuevo;
+  document.body.classList.toggle("ultima", esUltima() && nuevo !== "final");
   permitirGiro(nuevo === "espera");
 }
 
@@ -56,12 +60,24 @@ async function girar() {
   pasarA("girando");
   iniciarAudio();
   const indice = ganadores[ronda]! - 1;
-  await girarHasta(indice);
+  const ultima = esUltima();
+  if (ultima) {
+    const latir = setInterval(latido, 1100);
+    // El telón cae a mitad del amago: la carta ganadora no se ve hasta el premio.
+    let caida = Promise.resolve();
+    await girarHasta(indice, () => {
+      clearInterval(latir);
+      redoble();
+      caida = telon();
+    });
+    await caida;
+  } else await girarHasta(indice);
   marcarGanada(indice);
   pasarA("revelando");
   mostrarPremio(ronda);
   fanfarria();
   explosion();
+  if (ultima) setTimeout(explosion, 1000);
   // Evita saltarse el premio con una pulsación de más.
   setTimeout(() => pasarA("premio"), 1800);
 }
