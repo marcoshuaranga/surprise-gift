@@ -8,7 +8,7 @@ const foto = fotoDe(producto.imagen);
 ---
 <div class="foto">
   {foto
-    ? <Image src={foto} alt={producto.titulo} width={Math.min(800, foto.width)} loading="eager" />
+    ? <Image src={foto} alt={producto.titulo} width={Math.min(800, foto.width)} loading="eager" decoding="sync" />
     : <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#e8364f" d="M12 46h76v46a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z"/><path fill="#b81f3a" d="M6 30h88v18H6z"/><path fill="#ffc233" d="M43 30h14v66H43z"/><path fill="none" stroke="#ffc233" stroke-width="7" d="M50 29C34 29 22 22 27 12s21 2 23 17c2-15 18-27 23-17s-7 17-23 17z"/></svg>}
 </div>
 <style>

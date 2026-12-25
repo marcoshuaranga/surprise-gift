@@ -97,6 +97,9 @@ function reiniciar() {
   pasarA("historia");
 }
 
+// Deja las fotos decodificadas durante la portada: si no, una carta puede destaparse en blanco.
+for (const img of document.images) img.decode().catch(() => {});
+
 alPasarCarta(tic);
 document.getElementById("historia")!.onclick = avanzarHistoria;
 // Tocar en cualquier parte destapa lo que falte; activar requiere el botón.

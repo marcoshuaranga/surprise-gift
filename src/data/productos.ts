@@ -34,6 +34,13 @@ export const ganadores: number[] = [4, 11, 7];
 
 const reales: Producto[] = [
   { titulo: "Botella Germ x Coca-Cola", imagen: "botella-germ-coca-cola.jpg" },
+  { titulo: "Labial MAC Lustreglass", imagen: "labial-mac.jpg" },
+  { titulo: "Cartera Aldo City Winta", imagen: "cartera-aldo.jpg" },
+  { titulo: "Tote Leslie Crepier", imagen: "tote-leslie-crepier.jpg" },
+  { titulo: "Crossbody Millie Crepier", imagen: "crossbody-millie-crepier.jpg" },
+  { titulo: "Tote Alma Crepier", imagen: "tote-alma-crepier.jpg" },
+  { titulo: "Aceite capilar Kérastase", imagen: "aceite-kerastase.jpg" },
+  { titulo: "Zapatillas Converse", imagen: "zapatillas-converse.jpg" },
 ];
 
 // Mientras faltan productos reales, se completa hasta 15 con los de prueba.
