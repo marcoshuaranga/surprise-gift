@@ -1,5 +1,5 @@
 import { ganadores } from "../data/productos";
-import { alPasarCarta, girarHasta, limpiarGanadas, marcarGanada, permitirGiro } from "./rueda";
+import { girarHasta, limpiarGanadas, marcarGanada, permitirGiro } from "./rueda";
 import { limpiarBandeja, llenarHueco } from "./bandeja";
 import { mostrarPremio, ocultarPremio, telon } from "./premio";
 import { mostrarFinal, ocultarFinal } from "./final";
@@ -7,11 +7,11 @@ import { explosion, limpiarConfeti } from "./confeti";
 import { mostrarHistoria, ocultarHistoria, siguienteFrase } from "./historia";
 import { destaparTodo, mostrarVitrina, ocultarVitrina, recogerVitrina, vitrinaLista } from "./vitrina";
 import { escucharControl } from "./control";
-import { correrCortina, type Tipo } from "./cortina";
+import { correrCortina } from "./cortina";
 import { COMPAS, fanfarria, ponerMusica, redoble, type Escena } from "./musica";
 import { fuegos, limpiarFuegos } from "./fuegos";
 import { rafaga } from "./nieve";
-import { alternarSilencio, barrido, cascabeles, iniciarAudio, tic } from "./sonido";
+import { alternarSilencio, iniciarAudio } from "./sonido";
 
 type Estado = "historia" | "vitrina" | "entrando" | "espera" | "girando" | "revelando" | "premio" | "final";
 let ronda = 0;
@@ -48,11 +48,6 @@ function pasarA(nuevo: Estado) {
   if (foco) document.getElementById(foco)?.focus({ preventScroll: true });
 }
 
-function transicion(tipo: Tipo, alCubrir: () => void) {
-  cascabeles();
-  return correrCortina(tipo, alCubrir);
-}
-
 async function avanzarHistoria() {
   if (estado !== "historia") return;
   iniciarAudio();
@@ -62,12 +57,11 @@ async function avanzarHistoria() {
   pasarA("entrando");
   if (ronda > 0 && !esUltima()) {
     // Giro intermedio: sin vitrina, para no alargar la espera.
-    barrido();
     ocultarHistoria();
     return entrarRuleta(1300);
   }
-  await transicion("trineo", () => {
-    mostrarVitrina(ronda, ganadores.slice(0, ronda).map((g) => g - 1), tic);
+  await correrCortina("trineo", () => {
+    mostrarVitrina(ronda, ganadores.slice(0, ronda).map((g) => g - 1));
     ocultarHistoria();
   });
   pasarA("vitrina");
@@ -86,9 +80,8 @@ async function activarRuleta() {
   if (estado !== "vitrina") return;
   if (!vitrinaLista()) return destaparTodo();
   pasarA("entrando");
-  barrido();
   await recogerVitrina();
-  await transicion("baston", () => {
+  await correrCortina("baston", () => {
     ocultarVitrina();
     document.body.classList.add("entra");
   });
@@ -126,7 +119,7 @@ async function seguir() {
   if (estado !== "premio") return;
   pasarA("entrando");
   const quedan = ronda + 1 < ganadores.length;
-  await transicion(quedan ? "copos" : "baston", () => {
+  await correrCortina(quedan ? "copos" : "baston", () => {
     ocultarPremio();
     limpiarConfeti();
     limpiarFuegos();
@@ -165,7 +158,6 @@ function reiniciar() {
 // Deja las fotos decodificadas durante la portada: si no, una carta puede destaparse en blanco.
 for (const img of document.images) img.decode().catch(() => {});
 
-alPasarCarta(tic);
 /** Un solo botón para todo: hace lo que toque según el momento. */
 escucharControl(() => {
   if (estado === "historia") avanzarHistoria();

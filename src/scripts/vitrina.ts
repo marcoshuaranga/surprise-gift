@@ -18,7 +18,7 @@ function parar() {
 }
 
 /** Reparte las cartas boca abajo y las destapa una a una; las ya ganadas salen marcadas. */
-export function mostrarVitrina(ronda: number, ganadas: number[], alDestapar: () => void) {
+export function mostrarVitrina(ronda: number, ganadas: number[]) {
   ocultarVitrina();
   titulos.forEach((t, r) => (t.hidden = r !== ronda));
   fichas.forEach((f, i) => {
@@ -30,7 +30,7 @@ export function mostrarVitrina(ronda: number, ganadas: number[], alDestapar: () 
   const porDestapar = fichas.filter((_, i) => !ganadas.includes(i));
   vitrina.hidden = false;
   const inicio = fichas.length * 45 + 900;
-  porDestapar.forEach((f, i) => luego(() => { f.classList.add("vista"); alDestapar(); }, inicio + i * ritmo));
+  porDestapar.forEach((f, i) => luego(() => f.classList.add("vista"), inicio + i * ritmo));
   luego(habilitar, inicio + porDestapar.length * ritmo + 500);
 }
 

@@ -12,7 +12,7 @@ Sorprender a una persona proyectando en la pared una ruleta de productos que par
    Los giros intermedios son breves: una frase y directo a la ruleta. El último repite la antesala completa, con los productos ya ganados marcados.
    El último giro tiene su propia secuencia: escenario a oscuras, giro más largo que amaga con otra carta, y telón con redoble.
    Ambientación navideña: nieve, guirnalda, fuegos artificiales en los premios y una transición temática en cada cambio de escena (`Navidad.astro`, `scripts/{cortina,nieve,fuegos}.ts`).
-   Música original de concurso distinta en cada momento (compuesta en `herramientas/componer.py`, reproducida por `scripts/musica.ts`); va de menos a más, de fantasía a concurso. Suena desde la primera pulsación.
+   Música original de concurso distinta en cada momento (compuesta en `herramientas/componer.py`, reproducida por `scripts/musica.ts`); va de menos a más, de fantasía a concurso. Suena desde la primera pulsación, siempre una sola pista a la vez y sin efectos encima.
 1. Mostrar de 10 a 15 productos (admite otras cantidades) como cartas con título e imagen.
 2. Definir en un solo archivo los productos y los ganadores, en orden de salida.
 3. Hacer un giro por ganador: 3 ganadores, 3 giros.
@@ -42,7 +42,7 @@ Desarrollo directo sobre `main`. Cada módulo tiene un único responsable; nadie
 | Integración | `pages/`, `data/`, `lib/`, `styles/`, `Carta.astro`, `Foto.astro`, `Historia.astro`, `Vitrina.astro`, `scripts/{juego,historia,vitrina}.ts`, CI | Máquina de estados: historia → vitrina → entrando → espera → girando → revelando → premio → final |
 | A: Rueda | `components/Rueda.astro`, `scripts/rueda.ts` | `girarHasta(indice): Promise<void>`, `marcarGanada(indice)`, `limpiarGanadas()`, `permitirGiro(si: boolean)`, `alPasarCarta(cb: () => void)`; botón `#girar` |
 | B: Premios | `components/{Encabezado,Premio,Final}.astro`, `scripts/{bandeja,premio,final}.ts` | `llenarHueco(ronda)`, `limpiarBandeja()`, `mostrarPremio(ronda)`, `ocultarPremio()`, `mostrarFinal()`, `ocultarFinal()`; botones `#seguir` y `#reiniciar` |
-| C: Efectos | `components/Confeti.astro`, `scripts/{confeti,sonido}.ts` | `explosion()`, `limpiarConfeti()`, `iniciarAudio()`, `tic()`, `fanfarria()`, `alternarSilencio()` |
+| C: Efectos | `components/Confeti.astro`, `scripts/{confeti,sonido,musica}.ts` | `explosion()`, `limpiarConfeti()`, `iniciarAudio()`, `ponerMusica()`, `fanfarria()`, `alternarSilencio()` |
 
 `indice` y `ronda` empiezan en 0.
 

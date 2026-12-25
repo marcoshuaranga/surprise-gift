@@ -5,7 +5,7 @@ import { mezcla } from "./sonido";
 const BUCLES = { intro: 8, sala: 8, concurso: 4, giro: 8, fiesta: 4, ultimo: 4, final: 8 };
 export const COMPAS = (60 / 91.5) * 4; // segundos
 const MARGEN = 0.25; // música repetida a cada lado, para que el empalme no se note
-const VOLUMEN = 0.8;
+const VOLUMEN = 0.6;
 
 export type Escena = keyof typeof BUCLES;
 type Pista = Escena | "fanfarria" | "redoble";
@@ -21,50 +21,55 @@ async function cargar(ruta: string, url: string) {
 }
 for (const [ruta, url] of Object.entries(urls)) cargar(ruta, url).catch(() => cargar(ruta, url).catch(() => {}));
 
+/** Lo único que suena: una pista a la vez, para que la música solo acompañe. */
+let sonando: { pista: Pista; fuente: AudioBufferSourceNode; volumen: GainNode; inicio: number } | undefined;
 let deseada: Escena | null = null;
-let sonando: { escena: Escena; fuente: AudioBufferSourceNode; volumen: GainNode; inicio: number } | undefined;
 let demora: number;
+const RELEVO = 0.2; // segundos: la pista anterior se apaga antes de que entre la nueva
 
-/** Pone al día lo que suena; se reintenta hasta que haya audio y la pista esté lista. */
-function actualizar() {
+function sonar(pista: Pista | null) {
   const m = mezcla();
-  if (!m || deseada === (sonando?.escena ?? null)) return;
+  const buffer = pista && pistas.get(pista);
+  if (!m || (pista && !buffer)) return;
   const { ctx, entrada } = m;
-  const buffer = deseada && pistas.get(deseada);
-  if (deseada && !buffer) return;
+  const ahora = ctx.currentTime;
+  const bucle = pista && pista in BUCLES ? BUCLES[pista as Escena] : 0;
+  const cuando = ahora + (sonando ? RELEVO : 0);
   // Todas las partes van al mismo tempo: la nueva entra en el punto del compás donde iba la anterior.
-  const fase = sonando && deseada ? (ctx.currentTime - sonando.inicio) % COMPAS : 0;
+  const fase = sonando && bucle && sonando.pista in BUCLES ? (cuando - sonando.inicio) % COMPAS : 0;
   if (sonando) {
-    const cae = deseada ? 0.2 : 0.06;
-    sonando.volumen.gain.setTargetAtTime(0, ctx.currentTime, cae);
-    sonando.fuente.stop(ctx.currentTime + cae * 7);
+    sonando.volumen.gain.setTargetAtTime(0, ahora, RELEVO / 5);
+    sonando.fuente.stop(cuando);
     sonando = undefined;
   }
-  if (!deseada || !buffer) return;
-  const fuente = new AudioBufferSourceNode(ctx, { buffer, loop: true, loopStart: MARGEN, loopEnd: MARGEN + BUCLES[deseada] * COMPAS });
+  if (!pista || !buffer) return;
+  const fuente = new AudioBufferSourceNode(ctx, { buffer, loop: bucle > 0, loopStart: MARGEN, loopEnd: MARGEN + bucle * COMPAS });
   const volumen = new GainNode(ctx, { gain: 0 });
-  volumen.gain.setTargetAtTime(VOLUMEN, ctx.currentTime, deseada === "intro" ? 0.6 : fase ? 0.12 : 0.004);
+  volumen.gain.setTargetAtTime(VOLUMEN, cuando, pista === "intro" ? 0.4 : fase ? 0.06 : 0.004);
   fuente.connect(volumen).connect(entrada);
-  fuente.start(0, MARGEN + fase);
-  sonando = { escena: deseada, fuente, volumen, inicio: ctx.currentTime - fase };
+  fuente.start(cuando, bucle ? MARGEN + fase : 0);
+  sonando = { pista, fuente, volumen, inicio: cuando - fase };
+}
+
+/** Se reintenta hasta que haya audio y la pista esté lista. */
+function actualizar() {
+  if (deseada && deseada !== sonando?.pista) sonar(deseada);
 }
 setInterval(actualizar, 60);
 
-/** Cambia la música; tras = ms de espera para dejar oír antes un toque. */
+/** Cambia la música; tras = ms de espera para dejar terminar antes un toque. */
 export function ponerMusica(escena: Escena | null, tras = 0) {
   clearTimeout(demora);
   deseada = tras ? null : escena;
   if (tras) demora = window.setTimeout(() => (deseada = escena), tras);
-  actualizar();
+  if (!escena) sonar(null);
+  else actualizar();
 }
 
-function toque(pista: Pista, volumen: number) {
-  const m = mezcla();
-  const buffer = pistas.get(pista);
-  if (!m || !buffer) return;
-  const fuente = new AudioBufferSourceNode(m.ctx, { buffer });
-  fuente.connect(new GainNode(m.ctx, { gain: volumen })).connect(m.entrada);
-  fuente.start();
+/** Toque único: ocupa el lugar de la música hasta que entre la siguiente. */
+function toque(pista: Pista) {
+  deseada = null;
+  sonar(pista);
 }
-export const fanfarria = () => toque("fanfarria", 0.9);
-export const redoble = () => toque("redoble", 0.9);
+export const fanfarria = () => toque("fanfarria");
+export const redoble = () => toque("redoble");

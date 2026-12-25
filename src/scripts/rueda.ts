@@ -11,7 +11,6 @@ let centro = -1;
 let golpe = 0;
 let girando = false;
 let enEspera = false;
-let avisar = () => {};
 
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 const pausa = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -25,10 +24,7 @@ function pintar() {
   ranuras[centro]?.classList.remove("centro");
   centro = nuevo;
   ranuras[centro]?.classList.add("centro");
-  if (girando) {
-    golpe = 1;
-    avisar();
-  }
+  if (girando) golpe = 1;
 }
 
 function animar(ms: number, desde: number, hasta: number, curva: (t: number) => number) {
@@ -90,10 +86,6 @@ export function permitirGiro(si: boolean) {
   enEspera = si;
   boton.disabled = !si;
   boton.textContent = document.body.classList.contains("ultima") ? "Último giro" : "Girar";
-}
-
-export function alPasarCarta(cb: () => void) {
-  avisar = cb;
 }
 
 // Ambiente: deriva lenta en espera y rebote del puntero.
